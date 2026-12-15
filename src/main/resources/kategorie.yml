@@ -1,0 +1,279 @@
+# Dane pluginu. Edytuj komendami /au lub w GUI (/au edytor). Po ręcznej edycji: /au przeladuj
+kategorie:
+  helm:
+    nazwa: "Hełm"
+    slot: 20
+    ikona: DIAMOND_HELMET
+    klasa: HELMET
+    tryb: klasa
+    krok: 2
+    gradient:
+      od: "#2979ff"
+      do: "#00e5ff"
+    enchanty:
+      protection: 24
+      unbreaking: 24
+    poziomy:
+      1:
+        cena: 700.0
+      2:
+        cena: 2800.0
+      3:
+        cena: 6300.0
+      4:
+        cena: 11200.0
+      5:
+        cena: 17500.0
+      6:
+        cena: 25200.0
+      7:
+        cena: 34300.0
+      8:
+        cena: 44800.0
+      9:
+        cena: 56700.0
+      10:
+        cena: 70000.0
+  napiersnik:
+    nazwa: "Napierśnik"
+    slot: 21
+    ikona: DIAMOND_CHESTPLATE
+    klasa: CHESTPLATE
+    tryb: klasa
+    krok: 2
+    gradient:
+      od: "#2979ff"
+      do: "#00e5ff"
+    enchanty:
+      protection: 24
+      unbreaking: 24
+    poziomy:
+      1:
+        cena: 1200.0
+      2:
+        cena: 4800.0
+      3:
+        cena: 10800.0
+      4:
+        cena: 19200.0
+      5:
+        cena: 30000.0
+      6:
+        cena: 43200.0
+      7:
+        cena: 58800.0
+      8:
+        cena: 76800.0
+      9:
+        cena: 97200.0
+      10:
+        cena: 120000.0
+  spodnie:
+    nazwa: "Spodnie"
+    slot: 22
+    ikona: DIAMOND_LEGGINGS
+    klasa: LEGGINGS
+    tryb: klasa
+    krok: 2
+    gradient:
+      od: "#2979ff"
+      do: "#00e5ff"
+    enchanty:
+      protection: 24
+      unbreaking: 24
+    poziomy:
+      1:
+        cena: 1000.0
+      2:
+        cena: 4000.0
+      3:
+        cena: 9000.0
+      4:
+        cena: 16000.0
+      5:
+        cena: 25000.0
+      6:
+        cena: 36000.0
+      7:
+        cena: 49000.0
+      8:
+        cena: 64000.0
+      9:
+        cena: 81000.0
+      10:
+        cena: 100000.0
+  buty:
+    nazwa: "Buty"
+    slot: 23
+    ikona: DIAMOND_BOOTS
+    klasa: BOOTS
+    tryb: klasa
+    krok: 2
+    gradient:
+      od: "#2979ff"
+      do: "#00e5ff"
+    enchanty:
+      protection: 24
+      unbreaking: 24
+    poziomy:
+      1:
+        cena: 700.0
+      2:
+        cena: 2800.0
+      3:
+        cena: 6300.0
+      4:
+        cena: 11200.0
+      5:
+        cena: 17500.0
+      6:
+        cena: 25200.0
+      7:
+        cena: 34300.0
+      8:
+        cena: 44800.0
+      9:
+        cena: 56700.0
+      10:
+        cena: 70000.0
+  elytra:
+    nazwa: "Elytra"
+    slot: 24
+    ikona: ELYTRA
+    klasa: ELYTRA
+    tryb: klasa
+    krok: 2
+    gradient:
+      od: "#8e2de2"
+      do: "#4a00e0"
+    enchanty:
+      unbreaking: 24
+    poziomy:
+      1:
+        cena: 2500.0
+      2:
+        cena: 10000.0
+      3:
+        cena: 22500.0
+      4:
+        cena: 40000.0
+      5:
+        cena: 62500.0
+      6:
+        cena: 90000.0
+      7:
+        cena: 122500.0
+      8:
+        cena: 160000.0
+      9:
+        cena: 202500.0
+      10:
+        cena: 250000.0
+  miecz:
+    nazwa: "Miecz"
+    slot: 30
+    ikona: DIAMOND_SWORD
+    klasa: SWORD
+    tryb: klasa
+    krok: 2
+    gradient:
+      od: "#ff3b3b"
+      do: "#ffb347"
+    enchanty:
+      sharpness: 25
+      unbreaking: 24
+    poziomy:
+      1:
+        cena: 1000.0
+      2:
+        cena: 4000.0
+      3:
+        cena: 9000.0
+      4:
+        cena: 16000.0
+      5:
+        cena: 25000.0
+      6:
+        cena: 36000.0
+      7:
+        cena: 49000.0
+      8:
+        cena: 64000.0
+      9:
+        cena: 81000.0
+      10:
+        cena: 100000.0
+  lopata:
+    nazwa: "Łopata"
+    slot: 31
+    ikona: DIAMOND_SHOVEL
+    klasa: SHOVEL
+    tryb: klasa
+    krok: 2
+    gradient:
+      od: "#11998e"
+      do: "#38ef7d"
+    enchanty:
+      efficiency: 24
+      fortune: 24
+      unbreaking: 24
+    poziomy:
+      1:
+        cena: 600.0
+      2:
+        cena: 2400.0
+      3:
+        cena: 5400.0
+      4:
+        cena: 9600.0
+      5:
+        cena: 15000.0
+      6:
+        cena: 21600.0
+      7:
+        cena: 29400.0
+      8:
+        cena: 38400.0
+      9:
+        cena: 48600.0
+      10:
+        cena: 60000.0
+  siekiera:
+    nazwa: "Siekiera"
+    slot: 32
+    ikona: DIAMOND_AXE
+    klasa: AXE
+    tryb: klasa
+    krok: 2
+    gradient:
+      od: "#ff6a00"
+      do: "#ffd200"
+    enchanty:
+      efficiency: 24
+      fortune: 24
+      unbreaking: 24
+    poziomy:
+      1:
+        cena: 800.0
+      2:
+        cena: 3200.0
+      3:
+        cena: 7200.0
+      4:
+        cena: 12800.0
+      5:
+        cena: 20000.0
+      6:
+        cena: 28800.0
+      7:
+        cena: 39200.0
+      8:
+        cena: 51200.0
+      9:
+        cena: 64800.0
+      10:
+        cena: 80000.0
+szanse:
+  50: 0.5
+  75: 0.8
+  100: 1.0

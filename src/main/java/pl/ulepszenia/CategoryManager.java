@@ -1,0 +1,270 @@
+package pl.ulepszenia;
+
+import org.bukkit.Material;
+import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.configuration.file.YamlConfiguration;
+
+import java.io.File;
+import java.io.IOException;
+import java.util.*;
+import java.util.regex.Pattern;
+
+/** Przechowuje kategorie, poziomy, ceny i opcje szans. Zapis w kategorie.yml. */
+public class CategoryManager {
+
+    public record Chance(int percent, double multiplier) {}
+
+    public static final int MAX_CHANCES = 5;
+    private static final Pattern ID = Pattern.compile("[a-z0-9_-]{1,24}");
+
+    private final UlepszeniaPlugin plugin;
+    private final Map<String, Category> categories = new LinkedHashMap<>();
+    private final TreeMap<Integer, Double> chances = new TreeMap<>();
+    private File file;
+
+    public CategoryManager(UlepszeniaPlugin plugin) {
+        this.plugin = plugin;
+    }
+
+    // ------------------------------------------------------------ zapis / odczyt
+
+    public synchronized void load() {
+        file = new File(plugin.getDataFolder(), "kategorie.yml");
+        if (!file.exists()) plugin.saveResource("kategorie.yml", false);
+        YamlConfiguration cfg = YamlConfiguration.loadConfiguration(file);
+
+        categories.clear();
+        chances.clear();
+
+        ConfigurationSection root = cfg.getConfigurationSection("kategorie");
+        if (root != null) {
+            for (String key : root.getKeys(false)) {
+                try {
+                    Category c = parse(key, root.getConfigurationSection(key));
+                    if (c != null) categories.put(c.id(), c);
+                } catch (Exception ex) {
+                    plugin.getLogger().warning("Nie udalo sie wczytac kategorii '" + key + "': " + ex.getMessage());
+                }
+            }
+        }
+
+        ConfigurationSection sz = cfg.getConfigurationSection("szanse");
+        if (sz != null) {
+            for (String k : sz.getKeys(false)) {
+                Integer p = Format.parseInt(k);
+                double m = sz.getDouble(k, -1);
+                if (p != null && p >= 1 && p <= 100 && m >= 0 && chances.size() < MAX_CHANCES) chances.put(p, m);
+            }
+        }
+        if (chances.isEmpty()) chances.put(100, 1.0);
+    }
+
+    private Category parse(String key, ConfigurationSection s) {
+        String id = key.toLowerCase(Locale.ROOT);
+        if (s == null || !ID.matcher(id).matches()) {
+            plugin.getLogger().warning("Pomijam kategorie o blednej nazwie: " + key);
+            return null;
+        }
+        Material icon = Material.matchMaterial(s.getString("ikona", "STONE"));
+        if (icon == null || !icon.isItem() || icon.isAir()) {
+            plugin.getLogger().warning("Kategoria " + id + ": zla ikona, uzywam STONE.");
+            icon = Material.STONE;
+        }
+        Category c = new Category(id, s.getString("nazwa", id), s.getInt("slot", 0), icon);
+        c.setKlasa(s.getString("klasa", Category.classOf(icon)));
+        c.setExact("dokladnie".equalsIgnoreCase(s.getString("tryb", "klasa")));
+        c.setStep(s.getInt("krok", 2));
+        c.setGradient(s.getString("gradient.od", "#ffffff"), s.getString("gradient.do", "#aaaaaa"));
+
+        ConfigurationSection es = s.getConfigurationSection("enchanty");
+        if (es != null) {
+            for (String k : es.getKeys(false)) {
+                int v = es.getInt(k);
+                if (v > 0) c.enchants().put(k.toLowerCase(Locale.ROOT), v);
+            }
+        }
+        ConfigurationSection ls = s.getConfigurationSection("poziomy");
+        if (ls != null) {
+            for (String k : ls.getKeys(false)) {
+                Integer lvl = Format.parseInt(k);
+                if (lvl == null || lvl < 1) continue;
+                double price = Math.max(0, ls.getDouble(k + ".cena", 0));
+                String name = ls.getString(k + ".nazwa", null);
+                c.levels().put(lvl, new Category.Level(price, name));
+            }
+        }
+        return c;
+    }
+
+    public synchronized void save() {
+        YamlConfiguration cfg = new YamlConfiguration();
+        for (Category c : categories.values()) {
+            String b = "kategorie." + c.id();
+            cfg.set(b + ".nazwa", c.display());
+            cfg.set(b + ".slot", c.slot());
+            cfg.set(b + ".ikona", c.icon().name());
+            cfg.set(b + ".klasa", c.klasa());
+            cfg.set(b + ".tryb", c.exact() ? "dokladnie" : "klasa");
+            cfg.set(b + ".krok", c.step());
+            cfg.set(b + ".gradient.od", c.gradFrom());
+            cfg.set(b + ".gradient.do", c.gradTo());
+            for (Map.Entry<String, Integer> e : c.enchants().entrySet()) {
+                cfg.set(b + ".enchanty." + e.getKey(), e.getValue());
+            }
+            for (Map.Entry<Integer, Category.Level> e : c.levels().entrySet()) {
+                cfg.set(b + ".poziomy." + e.getKey() + ".cena", e.getValue().price());
+                if (e.getValue().name() != null) cfg.set(b + ".poziomy." + e.getKey() + ".nazwa", e.getValue().name());
+            }
+        }
+        for (Map.Entry<Integer, Double> e : chances.entrySet()) {
+            cfg.set("szanse." + e.getKey(), e.getValue());
+        }
+        try {
+            cfg.save(file);
+        } catch (IOException ex) {
+            plugin.getLogger().severe("Nie udalo sie zapisac kategorie.yml: " + ex.getMessage());
+        }
+    }
+
+    // ------------------------------------------------------------ odczyt
+
+    public Collection<Category> all() {
+        return Collections.unmodifiableCollection(categories.values());
+    }
+
+    public Category get(String id) {
+        return id == null ? null : categories.get(id.toLowerCase(Locale.ROOT));
+    }
+
+    public Category bySlot(int slot) {
+        for (Category c : categories.values()) if (c.slot() == slot) return c;
+        return null;
+    }
+
+    /** Pierwsza kategoria pasujaca do materialu (kategorie 'dokladnie' maja pierwszenstwo). */
+    public Category findFor(Material m) {
+        for (Category c : categories.values()) if (c.exact() && c.matches(m)) return c;
+        for (Category c : categories.values()) if (c.matches(m)) return c;
+        return null;
+    }
+
+    public static boolean validId(String id) {
+        return id != null && ID.matcher(id).matches();
+    }
+
+    // ------------------------------------------------------------ kategorie
+
+    private String checkSlot(int slot, Category self) {
+        if (slot < 0 || slot > 53) return "Slot musi być w zakresie 0-53.";
+        if (slot == Menu.CLOSE_SLOT) return "Slot 49 jest zarezerwowany na przycisk zamknięcia.";
+        for (Category c : categories.values()) {
+            if (c != self && c.slot() == slot) return "Slot " + slot + " zajmuje już kategoria " + c.id() + ".";
+        }
+        return null;
+    }
+
+    /** Zwraca null gdy OK, w przeciwnym razie tekst bledu. */
+    public String createCategory(String id, int slot, Material icon) {
+        id = id == null ? "" : id.toLowerCase(Locale.ROOT);
+        if (!validId(id)) return "Nazwa kategorii: a-z, 0-9, _ i - (maks. 24 znaki).";
+        if (categories.containsKey(id)) return "Kategoria " + id + " już istnieje.";
+        if (icon == null || icon.isAir() || !icon.isItem()) return "Musisz trzymać przedmiot w ręce.";
+        String err = checkSlot(slot, null);
+        if (err != null) return err;
+        String display = Character.toUpperCase(id.charAt(0)) + id.substring(1);
+        Category c = new Category(id, display, slot, icon);
+        categories.put(id, c);
+        save();
+        return null;
+    }
+
+    public String setSlot(Category c, int slot) {
+        String err = checkSlot(slot, c);
+        if (err != null) return err;
+        c.setSlot(slot);
+        save();
+        return null;
+    }
+
+    public boolean removeCategory(String id) {
+        boolean ok = categories.remove(id.toLowerCase(Locale.ROOT)) != null;
+        if (ok) save();
+        return ok;
+    }
+
+    // ------------------------------------------------------------ poziomy
+
+    /** Poziomy musza isc po kolei (max+1) - nadpisanie istniejacego zmienia tylko cene. */
+    public String setLevel(Category c, int lvl, double price) {
+        if (lvl < 1 || lvl > c.maxLevel() + 1) return "Poziom musi być kolejny (maks. " + (c.maxLevel() + 1) + ").";
+        if (price < 0) return "Cena nie może być ujemna.";
+        Category.Level old = c.level(lvl);
+        c.levels().put(lvl, new Category.Level(price, old == null ? null : old.name()));
+        save();
+        return null;
+    }
+
+    /** Usuwa tylko najwyzszy poziom. */
+    public String removeLevel(Category c, int lvl) {
+        if (lvl < 1 || lvl != c.maxLevel()) return "Można usunąć tylko najwyższy poziom (teraz: " + c.maxLevel() + ").";
+        c.levels().remove(lvl);
+        save();
+        return null;
+    }
+
+    public String setLevelName(Category c, int lvl, String name) {
+        Category.Level old = c.level(lvl);
+        if (old == null) return "Taki poziom nie istnieje.";
+        c.levels().put(lvl, new Category.Level(old.price(), name == null || name.isBlank() ? null : name));
+        save();
+        return null;
+    }
+
+    // ------------------------------------------------------------ enchanty
+
+    public String setEnchant(Category c, String key, int base) {
+        key = key == null ? "" : key.toLowerCase(Locale.ROOT);
+        if (UpgradeManager.enchantment(key) == null) return "Nieznany enchant: " + key + " (użyj nazw vanilla, np. sharpness).";
+        if (base < 1 || base > 255) return "Wartość bazowa: 1-255.";
+        c.enchants().put(key, base);
+        save();
+        return null;
+    }
+
+    public String removeEnchant(Category c, String key) {
+        key = key == null ? "" : key.toLowerCase(Locale.ROOT);
+        if (c.enchants().remove(key) == null) return "Kategoria nie ma enchantu " + key + ".";
+        save();
+        return null;
+    }
+
+    // ------------------------------------------------------------ szanse
+
+    public List<Chance> chances() {
+        List<Chance> out = new ArrayList<>();
+        for (Map.Entry<Integer, Double> e : chances.entrySet()) out.add(new Chance(e.getKey(), e.getValue()));
+        return out;
+    }
+
+    public String setChance(int percent, double multiplier) {
+        if (percent < 1 || percent > 100) return "Szansa: 1-100%.";
+        if (multiplier < 0 || multiplier > 1000) return "Mnożnik ceny: 0-1000.";
+        if (!chances.containsKey(percent) && chances.size() >= MAX_CHANCES) return "Maksymalnie " + MAX_CHANCES + " opcji szans.";
+        chances.put(percent, multiplier);
+        save();
+        return null;
+    }
+
+    public String removeChance(int percent) {
+        if (!chances.containsKey(percent)) return "Nie ma takiej szansy.";
+        if (chances.size() <= 1) return "Musi zostać przynajmniej jedna opcja szansy.";
+        chances.remove(percent);
+        save();
+        return null;
+    }
+
+    /** Cena ulepszenia dla danej opcji szansy (cena bazowa poziomu = 100% szans razy mnoznik). */
+    public double price(double base, Chance ch) {
+        return Math.max(0, Math.round(base * ch.multiplier()));
+    }
+}

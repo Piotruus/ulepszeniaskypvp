@@ -1,0 +1,117 @@
+package pl.ulepszenia;
+
+import org.bukkit.Bukkit;
+import org.bukkit.Material;
+import org.bukkit.entity.Player;
+import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.inventory.Inventory;
+import org.bukkit.inventory.InventoryHolder;
+import org.bukkit.inventory.ItemFlag;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Consumer;
+
+/** Baza wszystkich menu. Kazde menu to InventoryHolder, wiec listener wie, ze to nasze GUI. */
+public abstract class Menu implements InventoryHolder {
+
+    public static final int CLOSE_SLOT = 49;
+
+    /** Sloty wewnetrzne (od 10): 4 rzedy po 7 = 28 pozycji na strone. */
+    protected static final int[] GRID = buildGrid();
+
+    protected final UlepszeniaPlugin plugin;
+    protected final Player player;
+    protected Inventory inv;
+
+    protected Menu(UlepszeniaPlugin plugin, Player player) {
+        this.plugin = plugin;
+        this.player = player;
+    }
+
+    private static int[] buildGrid() {
+        int[] g = new int[28];
+        int k = 0;
+        for (int r = 1; r <= 4; r++) for (int c = 1; c <= 7; c++) g[k++] = r * 9 + c;
+        return g;
+    }
+
+    @Override
+    public Inventory getInventory() {
+        return inv;
+    }
+
+    public boolean isOwner(Player p) {
+        return p.getUniqueId().equals(player.getUniqueId());
+    }
+
+    public abstract void open();
+
+    /** Wywolywane dla klikniec w gorny inventory (event juz anulowany). */
+    public abstract void click(InventoryClickEvent e);
+
+    // ------------------------------------------------------------ helpery
+
+    protected void create(int size, String title) {
+        inv = Bukkit.createInventory(this, size, title);
+    }
+
+    protected void later(Runnable r) {
+        plugin.later(r);
+    }
+
+    protected void say(String text) {
+        player.sendMessage(plugin.prefix() + Format.c(text));
+    }
+
+    protected boolean requireAdmin() {
+        if (player.hasPermission("ulepszenia.admin")) return true;
+        player.sendMessage(plugin.msg("brak-uprawnien"));
+        later(player::closeInventory);
+        return false;
+    }
+
+    /** Zamyka menu i pyta gracza o wartosc na czacie. */
+    protected void prompt(String question, Consumer<String> handler) {
+        later(() -> {
+            player.closeInventory();
+            plugin.prompts().ask(player, question, handler);
+        });
+    }
+
+    protected static ItemStack item(Material m, String name, String... lore) {
+        List<String> l = new ArrayList<>();
+        for (String s : lore) l.add(s);
+        return itemL(m, name, l);
+    }
+
+    protected static ItemStack itemL(Material m, String name, List<String> lore) {
+        ItemStack it = new ItemStack(m);
+        ItemMeta meta = it.getItemMeta();
+        if (meta != null) {
+            meta.setDisplayName(Format.c(name));
+            if (lore != null && !lore.isEmpty()) {
+                List<String> out = new ArrayList<>();
+                for (String s : lore) out.add(Format.c(s));
+                meta.setLore(out);
+            }
+            meta.addItemFlags(ItemFlag.values());
+            it.setItemMeta(meta);
+        }
+        return it;
+    }
+
+    protected void fillFrame(int rows) {
+        ItemStack black = item(Material.BLACK_STAINED_GLASS_PANE, " ");
+        ItemStack gray = item(Material.GRAY_STAINED_GLASS_PANE, " ");
+        int size = rows * 9;
+        for (int i = 0; i < size; i++) {
+            int row = i / 9;
+            int col = i % 9;
+            boolean border = row == 0 || row == rows - 1 || col == 0 || col == 8;
+            inv.setItem(i, border ? black : gray);
+        }
+    }
+}

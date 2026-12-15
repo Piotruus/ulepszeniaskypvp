@@ -1,0 +1,60 @@
+# ============================================================
+#  Ulepszenia - config.yml
+#  Kategorie, poziomy, ceny i szanse edytujesz komendami /au
+#  lub w GUI (/au edytor) - zapisują się w kategorie.yml
+# ============================================================
+
+# Maksymalna wartość pojedynczego enchantu (bezpiecznik)
+max-enchant: 255
+
+# Minimalny odstęp między kliknięciami w menu (ms) - ochrona przed double-click
+cooldown-klikniecia-ms: 200
+
+# Co się dzieje przy nieudanym ulepszeniu
+porazka:
+  # ile % ceny wraca do gracza po porażce (0 = nic nie wraca)
+  zwrot-procent: 0
+
+# Ogłoszenie dla WSZYSTKICH graczy (tytuł na ekranie + czat), gdy komuś uda się
+# ulepszenie z niską szansą
+ogloszenia:
+  wlaczone: true
+  # ogłaszaj sukcesy z szansą <= tej wartości (50 = tylko szansa 50%)
+  maks-szansa: 50
+
+# Wygląd enchantów w opisie przedmiotu (gradient od -> do, format #RRGGBB)
+# Enchanty bez wpisu dostają domyślny, szary gradient.
+enchanty:
+  sharpness:  { nazwa: "Ostrość",          ikona: "⚔", od: "#ff3b3b", do: "#ffb347" }
+  unbreaking: { nazwa: "Niezniszczalność", ikona: "♥", od: "#00c853", do: "#b2ff59" }
+  protection: { nazwa: "Ochrona",          ikona: "❤", od: "#2979ff", do: "#00e5ff" }
+  efficiency: { nazwa: "Wydajność",        ikona: "✿", od: "#d500f9", do: "#ff80ab" }
+  fortune:    { nazwa: "Szczęście",        ikona: "✦", od: "#ffd600", do: "#ff9100" }
+  looting:    { nazwa: "Grabież",          ikona: "✧", od: "#ff9100", do: "#ffd600" }
+  mending:    { nazwa: "Naprawa",          ikona: "✚", od: "#00e5ff", do: "#76ff03" }
+  fire_aspect: { nazwa: "Przypalenie",     ikona: "♨", od: "#ff1744", do: "#ff9100" }
+  thorns:     { nazwa: "Ciernie",          ikona: "✴", od: "#00c853", do: "#1b5e20" }
+  feather_falling: { nazwa: "Lekkie spadanie", ikona: "☁", od: "#b3e5fc", do: "#ffffff" }
+
+wiadomosci:
+  prefix: "&8[&6Ulepszenia&8] "
+  brak-uprawnien: "&cNie masz uprawnień."
+  blad: "&cWystąpił błąd. Spróbuj ponownie."
+  brak-przedmiotu: "&cNie masz tego przedmiotu w ekwipunku (musi być pojedynczy, poza enderchestem)."
+  maks-poziom: "&eTen przedmiot ma już maksymalny poziom."
+  brak-ulepszenia: "&cDla tej kategorii nie ma dostępnych ulepszeń."
+  brak-kasy: "&cNie stać Cię! Potrzebujesz &e{cena}&c."
+  przedmiot-zmieniony: "&cTwój przedmiot się zmienił. Otwórz menu ponownie."
+
+  # {przedmiot} = pełna nazwa z gradientem, {poziom}, {szansa}, {cena}, {gracz}
+  sukces-czat: "&2Ulepszono {przedmiot} &2na poziom &f{poziom}"
+  sukces-tytul: "&a&l✔ ULEPSZONO!"
+  sukces-podtytul: "&2Ulepszono {przedmiot} &2na poziom &f{poziom}"
+
+  porazka-czat: "&cNie udało się ulepszyć {przedmiot}&c! &7(szansa {szansa}%) &cStraciłeś &e{cena}&c."
+  porazka-tytul: "&c&l✘ NIEPOWODZENIE"
+  porazka-podtytul: "&cUlepszenie {przedmiot} &cnie powiodło się &7({szansa}%)"
+
+  ogloszenie-czat: "&6&l✦ &e{gracz} &6ulepszył {przedmiot} &6na poziom &f{poziom} &6z szansą &c{szansa}%&6!"
+  ogloszenie-tytul: "&6&l✦ &e&l{gracz} &6&l✦"
+  ogloszenie-podtytul: "&eulepszył {przedmiot} &ena poziom &f{poziom} &7(&c{szansa}%&7)"

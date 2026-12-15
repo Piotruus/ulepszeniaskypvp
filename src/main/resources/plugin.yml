@@ -1,0 +1,20 @@
+name: Ulepszenia
+version: ${project.version}
+main: pl.ulepszenia.UlepszeniaPlugin
+api-version: "1.20"
+depend: [Vault]
+description: Ulepszanie sprzetu z kategoriami, szansami i edytorem w GUI.
+commands:
+  ulepsz:
+    description: Otwiera menu ulepszen
+    aliases: [ulepszenia, upgrade]
+    permission: ulepszenia.use
+  adminulepszenia:
+    description: Administracja ulepszeniami
+    aliases: [au]
+    permission: ulepszenia.admin
+permissions:
+  ulepszenia.use:
+    default: true
+  ulepszenia.admin:
+    default: op
