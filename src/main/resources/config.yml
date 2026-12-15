@@ -4,6 +4,12 @@
 #  lub w GUI (/au edytor) - zapisują się w kategorie.yml
 # ============================================================
 
+# Tytuły menu (kolory &)
+gui:
+  tytul-glowne: "&8Ulepszanie"
+  tytul-podglad: "&8Ulepszanie"
+  tytul-szanse: "&8Ulepszanie - wybierz szansę"
+
 # Maksymalna wartość pojedynczego enchantu (bezpiecznik)
 max-enchant: 255
 

@@ -194,9 +194,12 @@ public class CategoryManager {
 
     // ------------------------------------------------------------ poziomy
 
-    /** Poziomy musza isc po kolei (max+1) - nadpisanie istniejacego zmienia tylko cene. */
+    /** Pierwszy poziom moze byc dowolny (np. 11), kolejne musza isc po kolei (max+1). */
     public String setLevel(Category c, int lvl, double price) {
-        if (lvl < 1 || lvl > c.maxLevel() + 1) return "Poziom musi być kolejny (maks. " + (c.maxLevel() + 1) + ").";
+        if (lvl < 1) return "Poziom musi być większy od 0.";
+        if (!c.levels().isEmpty() && (lvl < c.firstLevel() || lvl > c.maxLevel() + 1)) {
+            return "Poziom musi być z zakresu " + c.firstLevel() + "-" + (c.maxLevel() + 1) + ".";
+        }
         if (price < 0) return "Cena nie może być ujemna.";
         Category.Level old = c.level(lvl);
         c.levels().put(lvl, new Category.Level(price, old == null ? null : old.name()));

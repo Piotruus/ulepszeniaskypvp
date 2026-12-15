@@ -1,7 +1,7 @@
 name: Ulepszenia
 version: ${project.version}
 main: pl.ulepszenia.UlepszeniaPlugin
-api-version: "1.20"
+api-version: "1.21"
 depend: [Vault]
 description: Ulepszanie sprzetu z kategoriami, szansami i edytorem w GUI.
 commands:

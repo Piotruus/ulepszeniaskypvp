@@ -48,14 +48,26 @@ public class Category {
         return levels.isEmpty() ? 0 : levels.lastKey();
     }
 
+    /** Pierwszy zdefiniowany poziom (np. 11); 1 gdy brak poziomow. */
+    public int firstLevel() {
+        return levels.isEmpty() ? 1 : levels.firstKey();
+    }
+
+    /** Nastepny poziom dla przedmiotu o poziomie cur (0 = nieulepszony) albo null gdy brak. */
+    public Integer nextLevel(int cur) {
+        if (levels.isEmpty()) return null;
+        if (cur < levels.firstKey()) return levels.firstKey();
+        return levels.containsKey(cur + 1) ? Integer.valueOf(cur + 1) : null;
+    }
+
     public Level level(int lvl) {
         return levels.get(lvl);
     }
 
-    /** Wartosc enchantu: baza + krok * (poziom - 1), z ograniczeniem cap. */
+    /** Wartosc enchantu: baza + krok * (poziom - pierwszy poziom), z ograniczeniem cap. */
     public Map<String, Integer> enchantsFor(int level, int cap) {
         Map<String, Integer> out = new LinkedHashMap<>();
-        long add = (long) step * (Math.max(level, 1) - 1);
+        long add = (long) step * (Math.max(level, firstLevel()) - firstLevel());
         for (Map.Entry<String, Integer> e : enchants.entrySet()) {
             long v = e.getValue() + add;
             out.put(e.getKey(), (int) Math.max(1, Math.min(cap, v)));

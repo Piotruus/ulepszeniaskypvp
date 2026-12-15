@@ -4,14 +4,17 @@ import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
 import java.util.ArrayList;
 import java.util.List;
 
-/** Glowne menu /ulepsz (54 sloty). LPM = ulepszanie, PPM = podglad poziomow. */
+/** Glowne menu /ulepsz (54 sloty) w stylu sklepu z ulepszeniami. LPM = ulepsz, PPM = podglad poziomow. */
 public class MainMenu extends Menu {
+
+    private static final int INFO_SLOT = 4;
 
     public MainMenu(UlepszeniaPlugin plugin, Player player) {
         super(plugin, player);
@@ -19,14 +22,15 @@ public class MainMenu extends Menu {
 
     @Override
     public void open() {
-        create(54, Gradient.apply("✦ ULEPSZENIA ✦", "#ffd700", "#ff4b4b", true));
+        create(54, title("gui.tytul-glowne", "&8Ulepszanie"));
         render();
         player.openInventory(inv);
         player.playSound(player.getLocation(), Sound.BLOCK_ENDER_CHEST_OPEN, 0.6f, 1.4f);
     }
 
     private void render() {
-        fillFrame(6);
+        fillStyle(6);
+        inv.setItem(INFO_SLOT, info());
         for (Category c : plugin.categories().all()) {
             if (c.slot() < 0 || c.slot() > 53 || c.slot() == CLOSE_SLOT) continue;
             inv.setItem(c.slot(), icon(c));
@@ -34,54 +38,20 @@ public class MainMenu extends Menu {
         inv.setItem(CLOSE_SLOT, item(Material.BARRIER, "&c&lZamknij"));
     }
 
-    private ItemStack icon(Category c) {
-        String typeName = Gradient.apply(c.display(), c.gradFrom(), c.gradTo(), true);
-        int idx = plugin.upgrades().findSlot(player, c);
-        ItemStack real = idx < 0 ? null : player.getInventory().getItem(idx);
-
-        if (real == null) {
-            return item(Material.BARRIER, typeName,
-                    "&cNie masz tego przedmiotu w ekwipunku.",
-                    "&8(enderchest nie jest liczony)",
-                    "",
-                    "&ePPM &7- podgląd poziomów");
+    private ItemStack info() {
+        String bal = "";
+        try {
+            bal = Format.money(plugin.economy().getBalance(player));
+        } catch (RuntimeException ignored) {
+            bal = "?";
         }
-
-        int lvl = plugin.upgrades().getLevel(real, c);
-        int next = lvl + 1;
-        Category.Level nextData = c.level(next);
-
-        List<String> lore = new ArrayList<>();
-        lore.add("");
-        if (lvl > 0) {
-            lore.add("&7Aktualne ulepszenia:");
-            lore.addAll(plugin.upgrades().enchantLines(c, lvl, 0));
-        } else {
-            lore.add("&8Przedmiot nie jest jeszcze ulepszony.");
-        }
-        lore.add("");
-        if (nextData == null) {
-            lore.add(c.maxLevel() == 0 ? "&cBrak ulepszeń w tej kategorii." : "&e✔ Maksymalny poziom!");
-        } else {
-            lore.add("&7Następny poziom &6★" + next + "&7:");
-            lore.addAll(plugin.upgrades().enchantLines(c, next, lvl > 0 ? lvl : 0));
-            lore.add("");
-            lore.add("&7Cena od: &a" + Format.money(minPrice(nextData.price())));
-            lore.add("");
-            lore.add("&aLPM &7- ulepsz");
-        }
-        lore.add("&ePPM &7- podgląd poziomów");
-
-        ItemStack it = real.clone();
-        ItemMeta meta = it.getItemMeta();
-        if (meta == null) return it;
-        meta.setDisplayName(Format.c(typeName + " &7— poziom &6★" + lvl));
-        List<String> out = new ArrayList<>();
-        for (String s : lore) out.add(Format.c(s));
-        meta.setLore(out);
-        meta.addItemFlags(org.bukkit.inventory.ItemFlag.values());
-        it.setItemMeta(meta);
-        return it;
+        return item(Material.OAK_SIGN, "&6&lUlepszanie",
+                "&7Ulepszaj swój sprzęt za pieniądze.",
+                "",
+                "&aLPM &7- ulepsz przedmiot",
+                "&ePPM &7- sprawdź poziomy",
+                "",
+                "&7Twoje pieniądze: &a" + bal);
     }
 
     private double minPrice(double base) {
@@ -90,6 +60,58 @@ public class MainMenu extends Menu {
             min = Math.min(min, plugin.categories().price(base, ch));
         }
         return min == Double.MAX_VALUE ? base : min;
+    }
+
+    private ItemStack icon(Category c) {
+        String typeName = Gradient.apply(c.display(), c.gradFrom(), c.gradTo(), true);
+        if (c.levels().isEmpty()) {
+            return item(c.icon(), typeName, "&cBrak ulepszeń w tej kategorii.");
+        }
+
+        int idx = plugin.upgrades().findSlot(player, c);
+        ItemStack real = idx < 0 ? null : player.getInventory().getItem(idx);
+        int lvl = real == null ? 0 : plugin.upgrades().getLevel(real, c);
+        Integer nl = c.nextLevel(lvl);
+        boolean maxed = nl == null;
+        int show = maxed ? Math.min(Math.max(lvl, c.firstLevel()), c.maxLevel()) : nl;
+        Category.Level data = c.level(show);
+        if (data == null) {
+            show = c.maxLevel();
+            data = c.level(show);
+        }
+
+        List<String> lore = new ArrayList<>();
+        lore.add("");
+        lore.addAll(plugin.upgrades().enchantLines(c, show, 0));
+        lore.add("");
+        if (!maxed) {
+            double min = minPrice(data.price());
+            lore.add("&7Cena: &a" + Format.money(data.price())
+                    + (min < data.price() ? " &8(już od " + Format.money(min) + ")" : ""));
+        } else {
+            lore.add("&e✔ Posiadasz maksymalny poziom");
+        }
+        lore.add("&7Nazwa itemka: " + plugin.upgrades().displayName(c, show));
+        if (lvl > 0) lore.add("&7Twój poziom: &6★" + lvl);
+        lore.add("");
+        if (real == null) {
+            lore.add("&c✘ Nie masz tego przedmiotu w ekwipunku");
+            lore.add("");
+        }
+        if (!maxed) lore.add("&a» Kliknij LPM, aby ulepszyć");
+        lore.add("&a» Kliknij PPM, aby sprawdzić poziomy");
+
+        ItemStack it = new ItemStack(c.icon());
+        ItemMeta meta = it.getItemMeta();
+        if (meta == null) return it;
+        meta.setDisplayName(plugin.upgrades().displayName(c, show));
+        List<String> out = new ArrayList<>();
+        for (String s : lore) out.add(Format.c(s));
+        meta.setLore(out);
+        meta.addItemFlags(ItemFlag.values());
+        PreviewMenu.addGlint(meta);
+        it.setItemMeta(meta);
+        return it;
     }
 
     @Override
@@ -115,7 +137,7 @@ public class MainMenu extends Menu {
             return;
         }
         int lvl = plugin.upgrades().getLevel(player.getInventory().getItem(idx), c);
-        if (c.level(lvl + 1) == null) {
+        if (c.nextLevel(lvl) == null) {
             player.sendMessage(plugin.msg(c.maxLevel() == 0 ? "brak-ulepszenia" : "maks-poziom"));
             player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 1f, 1f);
             return;

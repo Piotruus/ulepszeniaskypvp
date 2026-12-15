@@ -39,12 +39,13 @@ public class ConfirmMenu extends Menu {
             return;
         }
         int idx = plugin.upgrades().findSlot(player, cat);
-        Category.Level next = cat.level(expectedLevel + 1);
+        Integer nl = cat.nextLevel(expectedLevel);
+        Category.Level next = nl == null ? null : cat.level(nl);
         if (idx < 0 || next == null) {
             player.sendMessage(plugin.msg(idx < 0 ? "brak-przedmiotu" : "maks-poziom"));
             return;
         }
-        create(27, Gradient.apply("Wybierz szansę", "#ffd700", "#ff8c00", true));
+        create(27, title("gui.tytul-szanse", "&8Ulepszanie - wybierz szansę"));
         render(cat, idx, next);
         player.openInventory(inv);
     }
@@ -55,8 +56,9 @@ public class ConfirmMenu extends Menu {
     }
 
     private void render(Category cat, int idx, Category.Level next) {
-        fillFrame(3);
-        int nextLvl = expectedLevel + 1;
+        fillStyle(3);
+        Integer nlv = cat.nextLevel(expectedLevel);
+        int nextLvl = nlv == null ? expectedLevel : nlv;
 
         ItemStack real = player.getInventory().getItem(idx);
         ItemStack preview = real == null ? new ItemStack(cat.icon()) : real.clone();
@@ -64,7 +66,7 @@ public class ConfirmMenu extends Menu {
         if (pm != null) {
             pm.setDisplayName(plugin.upgrades().displayName(cat, nextLvl));
             List<String> lore = new ArrayList<>();
-            lore.add(Format.c("&7Ulepszenie &6★" + expectedLevel + " &8➜ &6★" + nextLvl));
+            lore.add(Format.c("&7Ulepszenie " + (expectedLevel > 0 ? "&6★" + expectedLevel : "&8brak") + " &8➜ &6★" + nextLvl));
             lore.add("");
             for (String s : plugin.upgrades().enchantLines(cat, nextLvl, expectedLevel > 0 ? expectedLevel : 0)) {
                 lore.add(Format.c(s));
@@ -151,8 +153,9 @@ public class ConfirmMenu extends Menu {
             backToMain();
             return;
         }
-        Category.Level next = cat.level(lvl + 1);
-        if (next == null) {
+        Integer nl = cat.nextLevel(lvl);
+        Category.Level next = nl == null ? null : cat.level(nl);
+        if (nl == null || next == null) {
             player.sendMessage(plugin.msg("maks-poziom"));
             backToMain();
             return;
@@ -174,7 +177,7 @@ public class ConfirmMenu extends Menu {
         }
 
         boolean success = ch.percent() >= 100 || ThreadLocalRandom.current().nextDouble() * 100.0 < ch.percent();
-        int newLevel = lvl + 1;
+        int newLevel = nl;
         String name = plugin.upgrades().gradientName(cat, newLevel);
         String percent = String.valueOf(ch.percent());
 

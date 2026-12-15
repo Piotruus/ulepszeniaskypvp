@@ -98,7 +98,7 @@ public class AdminCommand implements CommandExecutor, TabCompleter {
                 "&e/au kategoria <nazwa> gradient <#od> <#do>",
                 "&e/au kategoria <nazwa> tryb <klasa|dokladnie>",
                 "&e/au kategoria <nazwa> krok <liczba> &7- +ile na poziom",
-                "&e/au dodaj <kategoria> <poziom> <cena> &7- cena np. 5000, 4.1M",
+                "&e/au dodaj <kategoria> <poziom> <cena> &7- pierwszy poziom dowolny (np. 11), cena np. 5000, 4.1M",
                 "&e/au usun <kategoria> <poziom> &7- tylko najwyższy",
                 "&e/au nazwa <kategoria> <poziom> [nazwa] &7- własna nazwa poziomu",
                 "&e/au lista [kategoria] &7- poziomy i ceny",
@@ -412,7 +412,7 @@ public class AdminCommand implements CommandExecutor, TabCompleter {
                 switch (sub) {
                     case "usunkategorie" -> out.add("potwierdz");
                     case "kategoria" -> out.addAll(KAT_OPTS);
-                    case "dodaj" -> { if (c != null) out.add(String.valueOf(c.maxLevel() + 1)); }
+                    case "dodaj" -> { if (c != null) out.add(c.levels().isEmpty() ? "1" : String.valueOf(c.maxLevel() + 1)); }
                     case "usun" -> { if (c != null) out.add(String.valueOf(c.maxLevel())); }
                     case "nazwa" -> { if (c != null) c.levels().keySet().forEach(k -> out.add(String.valueOf(k))); }
                     case "enchant" -> out.addAll(List.of("sharpness", "unbreaking", "protection", "efficiency", "fortune", "looting", "mending"));

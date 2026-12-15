@@ -103,6 +103,32 @@ public abstract class Menu implements InventoryHolder {
         return it;
     }
 
+    protected String title(String path, String def) {
+        return Format.c(plugin.getConfig().getString(path, def));
+    }
+
+    /** Ramka w stylu ze zdjec: jasnoniebieskie rogi, cyjanowe i szare szyby, banery, ciemne wnetrze. */
+    protected void fillStyle(int rows) {
+        Material[] corner = {Material.LIGHT_BLUE_STAINED_GLASS_PANE};
+        int size = rows * 9;
+        for (int i = 0; i < size; i++) {
+            int row = i / 9;
+            int col = i % 9;
+            Material m;
+            if (row == 0 || row == rows - 1) {
+                if (col == 0 || col == 8) m = corner[0];
+                else if (col == 1 || col == 7) m = Material.CYAN_STAINED_GLASS_PANE;
+                else m = Material.LIGHT_GRAY_STAINED_GLASS_PANE;
+                if (rows == 6 && (col == 3 || col == 5)) m = Material.LIGHT_GRAY_BANNER;
+            } else if (col == 0 || col == 8) {
+                m = (row == 1 || row == rows - 2) ? Material.CYAN_STAINED_GLASS_PANE : Material.LIGHT_GRAY_STAINED_GLASS_PANE;
+            } else {
+                m = Material.GRAY_STAINED_GLASS_PANE;
+            }
+            inv.setItem(i, item(m, " "));
+        }
+    }
+
     protected void fillFrame(int rows) {
         ItemStack black = item(Material.BLACK_STAINED_GLASS_PANE, " ");
         ItemStack gray = item(Material.GRAY_STAINED_GLASS_PANE, " ");

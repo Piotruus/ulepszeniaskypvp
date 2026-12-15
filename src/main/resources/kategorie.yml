@@ -1,4 +1,5 @@
 # Dane pluginu. Edytuj komendami /au lub w GUI (/au edytor). Po ręcznej edycji: /au przeladuj
+# Poziomy zaczynają się od 11. Enchanty: baza (pierwszy poziom) + krok za każdy kolejny poziom.
 kategorie:
   helm:
     nazwa: "Hełm"
@@ -14,26 +15,24 @@ kategorie:
       protection: 24
       unbreaking: 24
     poziomy:
-      1:
-        cena: 700.0
-      2:
-        cena: 2800.0
-      3:
-        cena: 6300.0
-      4:
-        cena: 11200.0
-      5:
-        cena: 17500.0
-      6:
-        cena: 25200.0
-      7:
-        cena: 34300.0
-      8:
-        cena: 44800.0
-      9:
-        cena: 56700.0
-      10:
-        cena: 70000.0
+      11:
+        cena: 1000.0
+        nazwa: "Głowa Aresa"
+      12:
+        cena: 2600.0
+        nazwa: "Głowa Kratosa"
+      13:
+        cena: 6900.0
+        nazwa: "Głowa Posejdona"
+      14:
+        cena: 18000.0
+        nazwa: "Głowa Hadesa"
+      15:
+        cena: 48000.0
+        nazwa: "Głowa Zeusa"
+      16:
+        cena: 125000.0
+        nazwa: "Głowa Artemidy"
   napiersnik:
     nazwa: "Napierśnik"
     slot: 21
@@ -48,26 +47,24 @@ kategorie:
       protection: 24
       unbreaking: 24
     poziomy:
-      1:
-        cena: 1200.0
-      2:
-        cena: 4800.0
-      3:
-        cena: 10800.0
-      4:
-        cena: 19200.0
-      5:
-        cena: 30000.0
-      6:
-        cena: 43200.0
-      7:
-        cena: 58800.0
-      8:
-        cena: 76800.0
-      9:
-        cena: 97200.0
-      10:
-        cena: 120000.0
+      11:
+        cena: 1000.0
+        nazwa: "Napierśnik Aresa"
+      12:
+        cena: 2600.0
+        nazwa: "Napierśnik Kratosa"
+      13:
+        cena: 6900.0
+        nazwa: "Napierśnik Posejdona"
+      14:
+        cena: 18000.0
+        nazwa: "Napierśnik Hadesa"
+      15:
+        cena: 48000.0
+        nazwa: "Napierśnik Zeusa"
+      16:
+        cena: 125000.0
+        nazwa: "Napierśnik Artemidy"
   spodnie:
     nazwa: "Spodnie"
     slot: 22
@@ -82,26 +79,24 @@ kategorie:
       protection: 24
       unbreaking: 24
     poziomy:
-      1:
+      11:
         cena: 1000.0
-      2:
-        cena: 4000.0
-      3:
-        cena: 9000.0
-      4:
-        cena: 16000.0
-      5:
-        cena: 25000.0
-      6:
-        cena: 36000.0
-      7:
-        cena: 49000.0
-      8:
-        cena: 64000.0
-      9:
-        cena: 81000.0
-      10:
-        cena: 100000.0
+        nazwa: "Spodnie Aresa"
+      12:
+        cena: 2600.0
+        nazwa: "Spodnie Kratosa"
+      13:
+        cena: 6900.0
+        nazwa: "Spodnie Posejdona"
+      14:
+        cena: 18000.0
+        nazwa: "Spodnie Hadesa"
+      15:
+        cena: 48000.0
+        nazwa: "Spodnie Zeusa"
+      16:
+        cena: 125000.0
+        nazwa: "Spodnie Artemidy"
   buty:
     nazwa: "Buty"
     slot: 23
@@ -116,26 +111,24 @@ kategorie:
       protection: 24
       unbreaking: 24
     poziomy:
-      1:
-        cena: 700.0
-      2:
-        cena: 2800.0
-      3:
-        cena: 6300.0
-      4:
-        cena: 11200.0
-      5:
-        cena: 17500.0
-      6:
-        cena: 25200.0
-      7:
-        cena: 34300.0
-      8:
-        cena: 44800.0
-      9:
-        cena: 56700.0
-      10:
-        cena: 70000.0
+      11:
+        cena: 1000.0
+        nazwa: "Buty Aresa"
+      12:
+        cena: 2600.0
+        nazwa: "Buty Kratosa"
+      13:
+        cena: 6900.0
+        nazwa: "Buty Posejdona"
+      14:
+        cena: 18000.0
+        nazwa: "Buty Hadesa"
+      15:
+        cena: 48000.0
+        nazwa: "Buty Zeusa"
+      16:
+        cena: 125000.0
+        nazwa: "Buty Artemidy"
   elytra:
     nazwa: "Elytra"
     slot: 24
@@ -149,26 +142,24 @@ kategorie:
     enchanty:
       unbreaking: 24
     poziomy:
-      1:
-        cena: 2500.0
-      2:
-        cena: 10000.0
-      3:
-        cena: 22500.0
-      4:
-        cena: 40000.0
-      5:
-        cena: 62500.0
-      6:
-        cena: 90000.0
-      7:
-        cena: 122500.0
-      8:
-        cena: 160000.0
-      9:
-        cena: 202500.0
-      10:
-        cena: 250000.0
+      11:
+        cena: 1000.0
+        nazwa: "Elytra Aresa"
+      12:
+        cena: 2600.0
+        nazwa: "Elytra Kratosa"
+      13:
+        cena: 6900.0
+        nazwa: "Elytra Posejdona"
+      14:
+        cena: 18000.0
+        nazwa: "Elytra Hadesa"
+      15:
+        cena: 48000.0
+        nazwa: "Elytra Zeusa"
+      16:
+        cena: 125000.0
+        nazwa: "Elytra Artemidy"
   miecz:
     nazwa: "Miecz"
     slot: 30
@@ -183,26 +174,24 @@ kategorie:
       sharpness: 25
       unbreaking: 24
     poziomy:
-      1:
-        cena: 1000.0
-      2:
-        cena: 4000.0
-      3:
-        cena: 9000.0
-      4:
-        cena: 16000.0
-      5:
-        cena: 25000.0
-      6:
-        cena: 36000.0
-      7:
-        cena: 49000.0
-      8:
-        cena: 64000.0
-      9:
-        cena: 81000.0
-      10:
-        cena: 100000.0
+      11:
+        cena: 10000.0
+        nazwa: "Miecz Aresa"
+      12:
+        cena: 22000.0
+        nazwa: "Miecz Kratosa"
+      13:
+        cena: 48000.0
+        nazwa: "Miecz Posejdona"
+      14:
+        cena: 105000.0
+        nazwa: "Miecz Hadesa"
+      15:
+        cena: 229000.0
+        nazwa: "Miecz Zeusa"
+      16:
+        cena: 500000.0
+        nazwa: "Miecz Artemidy"
   lopata:
     nazwa: "Łopata"
     slot: 31
@@ -218,26 +207,24 @@ kategorie:
       fortune: 24
       unbreaking: 24
     poziomy:
-      1:
-        cena: 600.0
-      2:
-        cena: 2400.0
-      3:
-        cena: 5400.0
-      4:
-        cena: 9600.0
-      5:
-        cena: 15000.0
-      6:
-        cena: 21600.0
-      7:
-        cena: 29400.0
-      8:
-        cena: 38400.0
-      9:
-        cena: 48600.0
-      10:
-        cena: 60000.0
+      11:
+        cena: 10000.0
+        nazwa: "Łopata Aresa"
+      12:
+        cena: 22000.0
+        nazwa: "Łopata Kratosa"
+      13:
+        cena: 48000.0
+        nazwa: "Łopata Posejdona"
+      14:
+        cena: 105000.0
+        nazwa: "Łopata Hadesa"
+      15:
+        cena: 229000.0
+        nazwa: "Łopata Zeusa"
+      16:
+        cena: 500000.0
+        nazwa: "Łopata Artemidy"
   siekiera:
     nazwa: "Siekiera"
     slot: 32
@@ -253,26 +240,24 @@ kategorie:
       fortune: 24
       unbreaking: 24
     poziomy:
-      1:
-        cena: 800.0
-      2:
-        cena: 3200.0
-      3:
-        cena: 7200.0
-      4:
-        cena: 12800.0
-      5:
-        cena: 20000.0
-      6:
-        cena: 28800.0
-      7:
-        cena: 39200.0
-      8:
-        cena: 51200.0
-      9:
-        cena: 64800.0
-      10:
-        cena: 80000.0
+      11:
+        cena: 10000.0
+        nazwa: "Siekiera Aresa"
+      12:
+        cena: 22000.0
+        nazwa: "Siekiera Kratosa"
+      13:
+        cena: 48000.0
+        nazwa: "Siekiera Posejdona"
+      14:
+        cena: 105000.0
+        nazwa: "Siekiera Hadesa"
+      15:
+        cena: 229000.0
+        nazwa: "Siekiera Zeusa"
+      16:
+        cena: 500000.0
+        nazwa: "Siekiera Artemidy"
 szanse:
   50: 0.5
   75: 0.8
