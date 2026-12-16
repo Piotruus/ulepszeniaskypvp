@@ -1,6 +1,8 @@
 package pl.ulepszenia;
 
+import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
+import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.enchantments.Enchantment;
@@ -9,15 +11,24 @@ import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.inventory.meta.LeatherArmorMeta;
+import org.bukkit.inventory.meta.SkullMeta;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
+import org.bukkit.profile.PlayerProfile;
+import org.bukkit.profile.PlayerTextures;
 
-import java.awt.Color;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Base64;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.StringJoiner;
+import java.util.UUID;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * Logika przedmiotow. Kategoria i poziom sa zapisane w samym przedmiocie (PersistentDataContainer):
@@ -25,6 +36,8 @@ import java.util.StringJoiner;
  *  - schowasz do enderchesta -> zachowuje poziom.
  */
 public class UpgradeManager {
+
+    private static final Pattern SKIN_URL = Pattern.compile("\"url\"\\s*:\\s*\"([^\"]+)\"");
 
     private final UlepszeniaPlugin plugin;
     private final NamespacedKey keyCat;
@@ -107,19 +120,19 @@ public class UpgradeManager {
         };
     }
 
-    /** Linie enchantow w gradiencie. fromLevel > 0 => "stare ➜ nowe". */
+    /**
+     * Linie enchantow: cala linia "[ikona] Nazwa wartosc" w jednym gradiencie (jak na serwerze).
+     * fromLevel > 0 => "stare ➜ nowe".
+     */
     public List<String> enchantLines(Category cat, int level, int fromLevel) {
         Map<String, Integer> now = cat.enchantsFor(level, cap());
         Map<String, Integer> old = fromLevel > 0 ? cat.enchantsFor(fromLevel, cap()) : null;
         List<String> lines = new ArrayList<>();
         for (Map.Entry<String, Integer> e : now.entrySet()) {
             String[] st = style(e.getKey());
-            String text = st[0] + " " + (old != null ? old.getOrDefault(e.getKey(), 0) : e.getValue());
+            String text = "[" + st[1] + "] " + st[0] + " " + (old != null ? old.getOrDefault(e.getKey(), 0) : e.getValue());
             StringBuilder sb = new StringBuilder();
-            sb.append(ChatColor.RESET).append(ChatColor.DARK_GRAY).append("[")
-              .append(Gradient.color(Gradient.parse(st[2], Color.WHITE))).append(st[1])
-              .append(ChatColor.DARK_GRAY).append("] ")
-              .append(Gradient.apply(text, st[2], st[3], false));
+            sb.append(ChatColor.RESET).append(Gradient.apply(text, st[2], st[3], false));
             if (old != null) {
                 sb.append(ChatColor.DARK_GRAY).append(" ➜ ").append(ChatColor.GREEN).append(e.getValue());
             }
@@ -128,35 +141,78 @@ public class UpgradeManager {
         return lines;
     }
 
-    /** Pelna nazwa poziomu z gradientem (bez gwiazdki). */
+    /** Pelna nazwa poziomu z gradientem (bez gwiazdki), male kapitaliki jak na serwerze. */
     public String gradientName(Category cat, int level) {
         Category.Level l = cat.level(level);
         String raw = l == null ? null : l.name();
-        if (raw != null && !raw.isBlank()) {
-            if (raw.contains("&") || raw.contains("§")) {
-                return ChatColor.translateAlternateColorCodes('&', raw);
-            }
-            return Gradient.apply(raw, cat.gradFrom(), cat.gradTo(), true);
+        if (raw != null && (raw.contains("&") || raw.contains("§"))) {
+            return ChatColor.translateAlternateColorCodes('&', raw);
         }
-        return Gradient.apply(cat.display(), cat.gradFrom(), cat.gradTo(), true);
+        String text = (raw != null && !raw.isBlank()) ? raw : cat.display();
+        if (plugin.getConfig().getBoolean("nazwy.male-kapitaliki", true)) text = Format.smallCaps(text);
+        String from = l != null && l.from() != null ? l.from() : cat.gradFrom();
+        String to = l != null && l.to() != null ? l.to() : cat.gradTo();
+        return Gradient.apply(text, from, to, true);
     }
 
+    /** Nazwa przedmiotu: gradient + zlota gwiazdka z pogrubionym numerem poziomu. */
     public String displayName(Category cat, int level) {
-        return ChatColor.RESET + gradientName(cat, level) + " " + ChatColor.GOLD + "★" + level;
+        return ChatColor.RESET + gradientName(cat, level) + " " + ChatColor.GOLD + "★" + ChatColor.GOLD + ChatColor.BOLD + level;
     }
 
     public List<String> lore(Category cat, int level) {
-        List<String> lore = new ArrayList<>();
-        lore.add(ChatColor.RESET.toString());
-        lore.addAll(enchantLines(cat, level, 0));
-        lore.add(ChatColor.RESET.toString());
-        lore.add(ChatColor.RESET + Gradient.apply("Poziom ulepszenia ★" + level, "#ffd700", "#ff8c00", false));
+        List<String> lore = new ArrayList<>(enchantLines(cat, level, 0));
         return lore;
+    }
+
+    // ------------------------------------------------------------ wyglad przedmiotu
+
+    /** Przedmiot "ze sklepu" dla poziomu (glowa z tekstura, zbroja w kolorze, model) - bez nazwy i opisu. */
+    public ItemStack shopItem(Category c, int level) {
+        ItemStack it = new ItemStack(c.icon());
+        ItemMeta meta = it.getItemMeta();
+        if (meta != null) {
+            decorate(meta, c.level(level));
+            it.setItemMeta(meta);
+        }
+        return it;
+    }
+
+    private void decorate(ItemMeta meta, Category.Level data) {
+        if (data == null) return;
+        if (data.model() != null) {
+            try {
+                meta.setCustomModelData(data.model());
+            } catch (RuntimeException ignored) {
+                // brak wsparcia - pomijamy
+            }
+        }
+        if (data.dye() != null && meta instanceof LeatherArmorMeta lm && Gradient.isHex(data.dye())) {
+            lm.setColor(org.bukkit.Color.fromRGB(Integer.parseInt(data.dye().substring(1), 16)));
+        }
+        if (data.head() != null && meta instanceof SkullMeta sm) applyHead(sm, data.head());
+    }
+
+    private void applyHead(SkullMeta meta, String base64) {
+        try {
+            String json = new String(Base64.getDecoder().decode(base64.trim()), StandardCharsets.UTF_8);
+            Matcher m = SKIN_URL.matcher(json);
+            if (!m.find()) return;
+            String url = m.group(1);
+            PlayerProfile profile = Bukkit.createPlayerProfile(
+                    UUID.nameUUIDFromBytes(url.getBytes(StandardCharsets.UTF_8)), "ulepszenia");
+            PlayerTextures tex = profile.getTextures();
+            tex.setSkin(new URL(url));
+            profile.setTextures(tex);
+            meta.setOwnerProfile(profile);
+        } catch (Exception ex) {
+            plugin.getLogger().warning("Nie udalo sie nalozyc tekstury glowy: " + ex.getMessage());
+        }
     }
 
     // ------------------------------------------------------------ nakladanie
 
-    /** Nadaje enchanty, nazwe i opis oraz zapisuje kategorie/poziom w PDC. Zwraca false przy bledzie. */
+    /** Nadaje enchanty, nazwe, opis, wyglad i zapisuje kategorie/poziom w PDC. Zwraca false przy bledzie. */
     public boolean apply(ItemStack item, Category cat, int level) {
         if (item == null || cat == null) return false;
         ItemMeta meta = item.getItemMeta();
@@ -185,6 +241,7 @@ public class UpgradeManager {
         meta.setDisplayName(displayName(cat, level));
         meta.setLore(lore(cat, level));
         meta.addItemFlags(ItemFlag.HIDE_ENCHANTS);
+        decorate(meta, cat.level(level));
         pdc.set(keyCat, PersistentDataType.STRING, cat.id());
         pdc.set(keyLevel, PersistentDataType.INTEGER, level);
         pdc.set(keyEnch, PersistentDataType.STRING, applied.toString());

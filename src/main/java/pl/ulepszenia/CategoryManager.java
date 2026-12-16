@@ -90,7 +90,15 @@ public class CategoryManager {
                 if (lvl == null || lvl < 1) continue;
                 double price = Math.max(0, ls.getDouble(k + ".cena", 0));
                 String name = ls.getString(k + ".nazwa", null);
-                c.levels().put(lvl, new Category.Level(price, name));
+                String from = ls.getString(k + ".od", null);
+                String to = ls.getString(k + ".do", null);
+                String dye = ls.getString(k + ".dye", null);
+                String head = ls.getString(k + ".glowa", null);
+                Integer model = null;
+                if (ls.contains(k + ".model")) model = ls.getInt(k + ".model");
+                if (!Gradient.isHex(from) || !Gradient.isHex(to)) { from = null; to = null; }
+                if (!Gradient.isHex(dye)) dye = null;
+                c.levels().put(lvl, new Category.Level(price, name, from, to, dye, model, head));
             }
         }
         return c;
@@ -112,8 +120,15 @@ public class CategoryManager {
                 cfg.set(b + ".enchanty." + e.getKey(), e.getValue());
             }
             for (Map.Entry<Integer, Category.Level> e : c.levels().entrySet()) {
-                cfg.set(b + ".poziomy." + e.getKey() + ".cena", e.getValue().price());
-                if (e.getValue().name() != null) cfg.set(b + ".poziomy." + e.getKey() + ".nazwa", e.getValue().name());
+                String lb = b + ".poziomy." + e.getKey();
+                Category.Level lv = e.getValue();
+                cfg.set(lb + ".cena", lv.price());
+                if (lv.name() != null) cfg.set(lb + ".nazwa", lv.name());
+                if (lv.from() != null) cfg.set(lb + ".od", lv.from());
+                if (lv.to() != null) cfg.set(lb + ".do", lv.to());
+                if (lv.dye() != null) cfg.set(lb + ".dye", lv.dye());
+                if (lv.model() != null) cfg.set(lb + ".model", lv.model());
+                if (lv.head() != null) cfg.set(lb + ".glowa", lv.head());
             }
         }
         for (Map.Entry<Integer, Double> e : chances.entrySet()) {
@@ -202,7 +217,7 @@ public class CategoryManager {
         }
         if (price < 0) return "Cena nie może być ujemna.";
         Category.Level old = c.level(lvl);
-        c.levels().put(lvl, new Category.Level(price, old == null ? null : old.name()));
+        c.levels().put(lvl, old == null ? new Category.Level(price, null) : old.withPrice(price));
         save();
         return null;
     }
@@ -218,7 +233,7 @@ public class CategoryManager {
     public String setLevelName(Category c, int lvl, String name) {
         Category.Level old = c.level(lvl);
         if (old == null) return "Taki poziom nie istnieje.";
-        c.levels().put(lvl, new Category.Level(old.price(), name == null || name.isBlank() ? null : name));
+        c.levels().put(lvl, old.withName(name == null || name.isBlank() ? null : name));
         save();
         return null;
     }

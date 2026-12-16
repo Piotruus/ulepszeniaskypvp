@@ -170,12 +170,7 @@ public class CategoryEditorMenu extends Menu {
                 reopen();
             });
             case 28 -> later(() -> new LevelEditorMenu(plugin, player, catId, 0).open());
-            case 30 -> prompt("&eWpisz cenę poziomu &f" + (c.maxLevel() + 1) + " &e(np. 5000 lub 4.1M):", text -> {
-                Double price = Format.parseMoney(text);
-                String err = price == null ? "Podaj poprawną cenę." : plugin.categories().setLevel(c, c.maxLevel() + 1, price);
-                say(err == null ? "&aDodano poziom &f" + c.maxLevel() + "&a." : "&c" + err);
-                reopen();
-            });
+            case 30 -> promptAddLevel(c, this::reopen);
             case 32 -> prompt("&cAby usunąć kategorię &f" + c.id() + "&c wpisz &fTAK&c:", text -> {
                 if (text.equalsIgnoreCase("tak")) {
                     plugin.categories().removeCategory(c.id());

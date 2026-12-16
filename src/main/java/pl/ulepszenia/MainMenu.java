@@ -101,7 +101,7 @@ public class MainMenu extends Menu {
         if (!maxed) lore.add("&a» Kliknij LPM, aby ulepszyć");
         lore.add("&a» Kliknij PPM, aby sprawdzić poziomy");
 
-        ItemStack it = new ItemStack(c.icon());
+        ItemStack it = plugin.upgrades().shopItem(c, show);
         ItemMeta meta = it.getItemMeta();
         if (meta == null) return it;
         meta.setDisplayName(plugin.upgrades().displayName(c, show));

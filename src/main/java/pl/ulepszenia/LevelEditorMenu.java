@@ -57,7 +57,7 @@ public class LevelEditorMenu extends Menu {
             Category.Level data = c.level(lvl);
             if (data == null) continue;
 
-            ItemStack it = new ItemStack(c.icon());
+            ItemStack it = plugin.upgrades().shopItem(c, lvl);
             ItemMeta meta = it.getItemMeta();
             if (meta == null) continue;
             meta.setDisplayName(plugin.upgrades().displayName(c, lvl));
@@ -114,12 +114,7 @@ public class LevelEditorMenu extends Menu {
             return;
         }
         if (slot == ADD) {
-            prompt("&eWpisz cenę poziomu &f" + (c.maxLevel() + 1) + "&e:", text -> {
-                Double price = Format.parseMoney(text);
-                String err = price == null ? "Podaj poprawną cenę." : plugin.categories().setLevel(c, c.maxLevel() + 1, price);
-                say(err == null ? "&aDodano poziom." : "&c" + err);
-                reopen();
-            });
+            promptAddLevel(c, this::reopen);
             return;
         }
 

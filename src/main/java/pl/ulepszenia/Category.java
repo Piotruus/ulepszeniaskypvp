@@ -3,20 +3,35 @@ package pl.ulepszenia;
 import org.bukkit.Material;
 
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.TreeMap;
 
 /** Kategoria ulepszen (np. miecz, hełm). Dane edytowalne komendami i w GUI. */
 public class Category {
 
-    public record Level(double price, String name) {}
+    /** Poziom: cena, opcjonalna nazwa, gradient nazwy, kolor skorzanej zbroi, model, tekstura glowy (base64). */
+    public record Level(double price, String name, String from, String to, String dye, Integer model, String head) {
+        public Level(double price, String name) {
+            this(price, name, null, null, null, null, null);
+        }
+
+        public Level withPrice(double p) {
+            return new Level(p, name, from, to, dye, model, head);
+        }
+
+        public Level withName(String n) {
+            return new Level(price, n, from, to, dye, model, head);
+        }
+    }
 
     private final String id;
     private String display;
     private int slot;
     private Material icon;
-    private String klasa;
+    private final Set<String> classes = new LinkedHashSet<>();
     private boolean exact;
     private int step = 2;
     private String gradFrom = "#ffffff";
@@ -29,7 +44,7 @@ public class Category {
         this.display = display;
         this.slot = slot;
         this.icon = icon;
-        this.klasa = classOf(icon);
+        setKlasa(classOf(icon));
     }
 
     /** Klasa przedmiotu = ostatni czlon nazwy materialu (DIAMOND_SWORD -> SWORD). */
@@ -41,7 +56,7 @@ public class Category {
 
     public boolean matches(Material m) {
         if (m == null || m.isAir()) return false;
-        return exact ? m == icon : classOf(m).equals(klasa);
+        return exact ? m == icon : classes.contains(classOf(m));
     }
 
     public int maxLevel() {
@@ -82,8 +97,16 @@ public class Category {
     public void setSlot(int slot) { this.slot = slot; }
     public Material icon() { return icon; }
     public void setIcon(Material icon) { this.icon = icon; }
-    public String klasa() { return klasa; }
-    public void setKlasa(String klasa) { this.klasa = klasa == null ? "" : klasa.toUpperCase(Locale.ROOT); }
+    /** Klasy dopasowania oddzielone przecinkami, np. "HEAD,HELMET". */
+    public String klasa() { return String.join(",", classes); }
+    public void setKlasa(String klasa) {
+        classes.clear();
+        if (klasa == null) return;
+        for (String p : klasa.split(",")) {
+            String t = p.trim().toUpperCase(Locale.ROOT);
+            if (!t.isEmpty()) classes.add(t);
+        }
+    }
     public boolean exact() { return exact; }
     public void setExact(boolean exact) { this.exact = exact; }
     public int step() { return step; }

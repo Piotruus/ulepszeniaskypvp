@@ -47,6 +47,21 @@ public final class Format {
         }
     }
 
+    private static final String SC_SRC = "abcdefghijklmnopqrstuvwxyzł";
+    private static final String SC_DST = "ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡxʏᴢᴌ";
+
+    /** "Głowa Aresa" -> "ɢᴌᴏᴡᴀ ᴀʀᴇꜱᴀ" (male kapitaliki jak na serwerze). */
+    public static String smallCaps(String s) {
+        if (s == null) return "";
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < s.length(); i++) {
+            char l = Character.toLowerCase(s.charAt(i));
+            int idx = SC_SRC.indexOf(l);
+            sb.append(idx >= 0 ? SC_DST.charAt(idx) : l);
+        }
+        return sb.toString();
+    }
+
     public static Integer parseInt(String s) {
         if (s == null) return null;
         try {

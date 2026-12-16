@@ -81,6 +81,28 @@ public abstract class Menu implements InventoryHolder {
         });
     }
 
+    /** Dodawanie poziomu: dla pustej kategorii pyta o "<poziom startowy> <cena>", inaczej o cene kolejnego. */
+    protected void promptAddLevel(Category c, Runnable after) {
+        final boolean empty = c.levels().isEmpty();
+        String q = empty
+                ? "&eWpisz &f<poziom startowy> <cena> &e(np. &f11 1000&e):"
+                : "&eWpisz cenę poziomu &f" + (c.maxLevel() + 1) + " &e(np. 5000 lub 4.1M):";
+        prompt(q, text -> {
+            String err;
+            if (empty) {
+                String[] a = text.trim().split("\\s+");
+                Integer lvl = a.length == 2 ? Format.parseInt(a[0]) : null;
+                Double price = a.length == 2 ? Format.parseMoney(a[1]) : null;
+                err = (lvl == null || price == null) ? "Użycie: <poziom> <cena>" : plugin.categories().setLevel(c, lvl, price);
+            } else {
+                Double price = Format.parseMoney(text);
+                err = price == null ? "Podaj poprawną cenę." : plugin.categories().setLevel(c, c.maxLevel() + 1, price);
+            }
+            say(err == null ? "&aDodano poziom." : "&c" + err);
+            after.run();
+        });
+    }
+
     protected static ItemStack item(Material m, String name, String... lore) {
         List<String> l = new ArrayList<>();
         for (String s : lore) l.add(s);

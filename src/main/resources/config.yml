@@ -31,16 +31,20 @@ ogloszenia:
 # Wygląd enchantów w opisie przedmiotu (gradient od -> do, format #RRGGBB)
 # Enchanty bez wpisu dostają domyślny, szary gradient.
 enchanty:
-  sharpness:  { nazwa: "Ostrość",          ikona: "⚔", od: "#ff3b3b", do: "#ffb347" }
-  unbreaking: { nazwa: "Niezniszczalność", ikona: "♥", od: "#00c853", do: "#b2ff59" }
-  protection: { nazwa: "Ochrona",          ikona: "❤", od: "#2979ff", do: "#00e5ff" }
-  efficiency: { nazwa: "Wydajność",        ikona: "✿", od: "#d500f9", do: "#ff80ab" }
-  fortune:    { nazwa: "Szczęście",        ikona: "✦", od: "#ffd600", do: "#ff9100" }
+  unbreaking: { nazwa: "Niezniszczalność", ikona: "🛡", od: "#00F202", do: "#8EE8A5" }
+  protection: { nazwa: "Ochrona",          ikona: "❤", od: "#185EF2", do: "#17E8CF" }
+  sharpness:  { nazwa: "Ostrość",          ikona: "🪓", od: "#F21919", do: "#E89F52" }
+  efficiency: { nazwa: "Wydajność",        ikona: "☄", od: "#AC03AA", do: "#F48EBC" }
+  fortune:    { nazwa: "Szczęście",        ikona: "❄", od: "#FFFC00", do: "#E8E77A" }
   looting:    { nazwa: "Grabież",          ikona: "✧", od: "#ff9100", do: "#ffd600" }
   mending:    { nazwa: "Naprawa",          ikona: "✚", od: "#00e5ff", do: "#76ff03" }
   fire_aspect: { nazwa: "Przypalenie",     ikona: "♨", od: "#ff1744", do: "#ff9100" }
   thorns:     { nazwa: "Ciernie",          ikona: "✴", od: "#00c853", do: "#1b5e20" }
   feather_falling: { nazwa: "Lekkie spadanie", ikona: "☁", od: "#b3e5fc", do: "#ffffff" }
+
+# Nazwy poziomów małymi kapitalikami (np. ɢᴌᴏᴡᴀ ᴀʀᴇꜱᴀ)
+nazwy:
+  male-kapitaliki: true
 
 wiadomosci:
   prefix: "&8[&6Ulepszenia&8] "

@@ -1,263 +1,390 @@
-# Dane pluginu. Edytuj komendami /au lub w GUI (/au edytor). Po ręcznej edycji: /au przeladuj
-# Poziomy zaczynają się od 11. Enchanty: baza (pierwszy poziom) + krok za każdy kolejny poziom.
+# Dane pluginu (dane poziomów zgodne z setami MinestarSety ★11-★16).
+# Edytuj komendami /au lub w GUI (/au edytor). Po ręcznej edycji: /au przeladuj
+# Poziom: cena, nazwa, od/do (gradient nazwy), dye (kolor zbroi), model (custom model data), glowa (tekstura base64)
 kategorie:
   helm:
-    nazwa: "Hełm"
+    nazwa: "Głowa"
     slot: 20
-    ikona: DIAMOND_HELMET
-    klasa: HELMET
+    ikona: PLAYER_HEAD
+    klasa: "HEAD,HELMET"
     tryb: klasa
     krok: 2
     gradient:
-      od: "#2979ff"
-      do: "#00e5ff"
+      od: "#ffffff"
+      do: "#aaaaaa"
     enchanty:
-      protection: 24
-      unbreaking: 24
+      unbreaking: 22
+      protection: 22
     poziomy:
       11:
         cena: 1000.0
         nazwa: "Głowa Aresa"
+        od: "#CCCCFF"
+        do: "#E0DFE0"
+        glowa: "ewogICJ0aW1lc3RhbXAiIDogMTYxOTg4MDIzNDE0NywKICAicHJvZmlsZUlkIiA6ICI3NTE0NDQ4MTkxZTY0NTQ2OGM5NzM5YTZlMzk1N2JlYiIsCiAgInByb2ZpbGVOYW1lIiA6ICJUaGFua3NNb2phbmciLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvY2VjNzIzZjE5M2ZhNmY5NDFkMTkwMmY5ODYyM2U5ODEwNzk4MDk3ZWQyOGZlYjQxODVjNThkNWM5MGRkMjU3NSIKICAgIH0KICB9Cn0="
       12:
         cena: 2600.0
         nazwa: "Głowa Kratosa"
+        od: "#CD5C5C"
+        do: "#E1CBC1"
+        glowa: "ewogICJ0aW1lc3RhbXAiIDogMTczODQwMDAzMTM3OCwKICAicHJvZmlsZUlkIiA6ICI2NDU4Mjc0MjEyNDg0MDY0YTRkMDBlNDdjZWM4ZjcyZSIsCiAgInByb2ZpbGVOYW1lIiA6ICJUaDNtMXMiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvM2YxYzA4ODUzMDUwODQ3M2QwMjdiNDI4ZGMwZGNjMTA5ZWQ1OWVhNzgxNzhjMGY1YmIyYmJjMmVhZWFkYTRjOCIKICAgIH0KICB9Cn0="
       13:
         cena: 6900.0
         nazwa: "Głowa Posejdona"
+        od: "#00FFFF"
+        do: "#C0E9DF"
+        glowa: "ewogICJ0aW1lc3RhbXAiIDogMTYyMTcwOTAwMjI2NSwKICAicHJvZmlsZUlkIiA6ICI3NzI3ZDM1NjY5Zjk0MTUxODAyM2Q2MmM2ODE3NTkxOCIsCiAgInByb2ZpbGVOYW1lIiA6ICJsaWJyYXJ5ZnJlYWsiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzU2Zjc2MWZiNjIwODg4OTcyOWEyOTY0ZGE3ZjBmOGZhYmFkZmY3ZDI2NzNlZGZiZmQ4ODg0MmExYzAzYmMzMSIKICAgIH0KICB9Cn0="
       14:
         cena: 18000.0
         nazwa: "Głowa Hadesa"
+        od: "#C71585"
+        do: "#E0BBC7"
+        glowa: "ewogICJ0aW1lc3RhbXAiIDogMTY3NjA1NzY4NTQ2NiwKICAicHJvZmlsZUlkIiA6ICIwMGZiNTRiOWI4NDA0YTA0YTViMmJhMzBlYzBlYTAxMiIsCiAgInByb2ZpbGVOYW1lIiA6ICJrbGxveWQ3MCIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS81NGNjMDY3MTczMDg1YzRjMWZjNTkwMDFkMzEzOWQ0ZTNkYzIwMjc5MTY0OTg0NGYxYTEyOGFhNTMwZWQ1YzdjIiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0="
       15:
         cena: 48000.0
         nazwa: "Głowa Zeusa"
+        od: "#F0F02B"
+        do: "#FAFA5A"
+        glowa: "ewogICJ0aW1lc3RhbXAiIDogMTYyMzA3ODUwNDUzNSwKICAicHJvZmlsZUlkIiA6ICJmMjU5MTFiOTZkZDU0MjJhYTcwNzNiOTBmOGI4MTUyMyIsCiAgInByb2ZpbGVOYW1lIiA6ICJmYXJsb3VjaDEwMCIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9kMzI0ZGU2MjE5ODI1MjBkOTk3YWNiNjBjYTAxYTgyNjQxMWJmZTE4OTIyOGZkOTdhZGM2ZDI4MGJjMzZhNDgiCiAgICB9CiAgfQp9"
       16:
         cena: 125000.0
         nazwa: "Głowa Artemidy"
+        od: "#6F5CD1"
+        do: "#9E9AB5"
+        glowa: "ewogICJ0aW1lc3RhbXAiIDogMTc3ODMyMTMxOTk4NywKICAicHJvZmlsZUlkIiA6ICI0NTlhYTA1MmYxMTI0ZmFjYWQ3Y2Y4YjUwM2I2NzJiNiIsCiAgInByb2ZpbGVOYW1lIiA6ICJIdXpoYW4iLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzk2OWE4ZGJjZmM5NGZlNjRiNDMzODEyOTc3MDU0OTA5ZDkxNGNhODgyOWY1MjY5NmZlODg4ZDY5OTMwMTQzNCIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9"
   napiersnik:
     nazwa: "Napierśnik"
     slot: 21
-    ikona: DIAMOND_CHESTPLATE
-    klasa: CHESTPLATE
+    ikona: LEATHER_CHESTPLATE
+    klasa: "CHESTPLATE"
     tryb: klasa
     krok: 2
     gradient:
-      od: "#2979ff"
-      do: "#00e5ff"
+      od: "#ffffff"
+      do: "#aaaaaa"
     enchanty:
-      protection: 24
-      unbreaking: 24
+      unbreaking: 22
+      protection: 22
     poziomy:
       11:
         cena: 1000.0
         nazwa: "Napierśnik Aresa"
+        od: "#CCCCFF"
+        do: "#E0DFE0"
+        dye: "#EAAD37"
       12:
         cena: 2600.0
         nazwa: "Napierśnik Kratosa"
+        od: "#CD5C5C"
+        do: "#E1CBC1"
+        dye: "#CA535A"
       13:
         cena: 6900.0
         nazwa: "Napierśnik Posejdona"
+        od: "#00FFFF"
+        do: "#C0E9DF"
+        dye: "#28A7BB"
       14:
         cena: 18000.0
         nazwa: "Napierśnik Hadesa"
+        od: "#C71585"
+        do: "#E0BBC7"
+        dye: "#FA9625"
       15:
         cena: 48000.0
         nazwa: "Napierśnik Zeusa"
+        od: "#F0F02B"
+        do: "#FAFA5A"
+        dye: "#FDCD39"
       16:
         cena: 125000.0
         nazwa: "Napierśnik Artemidy"
+        od: "#6F5CD1"
+        do: "#9E9AB5"
+        dye: "#757BB8"
   spodnie:
     nazwa: "Spodnie"
     slot: 22
-    ikona: DIAMOND_LEGGINGS
-    klasa: LEGGINGS
+    ikona: LEATHER_LEGGINGS
+    klasa: "LEGGINGS"
     tryb: klasa
     krok: 2
     gradient:
-      od: "#2979ff"
-      do: "#00e5ff"
+      od: "#ffffff"
+      do: "#aaaaaa"
     enchanty:
-      protection: 24
-      unbreaking: 24
+      unbreaking: 22
+      protection: 22
     poziomy:
       11:
         cena: 1000.0
         nazwa: "Spodnie Aresa"
+        od: "#CCCCFF"
+        do: "#E0DFE0"
+        dye: "#EAAD37"
       12:
         cena: 2600.0
         nazwa: "Spodnie Kratosa"
+        od: "#CD5C5C"
+        do: "#E1CBC1"
+        dye: "#CA535A"
       13:
         cena: 6900.0
         nazwa: "Spodnie Posejdona"
+        od: "#00FFFF"
+        do: "#C0E9DF"
+        dye: "#28A7BB"
       14:
         cena: 18000.0
         nazwa: "Spodnie Hadesa"
+        od: "#C71585"
+        do: "#E0BBC7"
+        dye: "#FA9625"
       15:
         cena: 48000.0
         nazwa: "Spodnie Zeusa"
+        od: "#F0F02B"
+        do: "#FAFA5A"
+        dye: "#FDCD39"
       16:
         cena: 125000.0
         nazwa: "Spodnie Artemidy"
+        od: "#6F5CD1"
+        do: "#9E9AB5"
+        dye: "#757BB8"
   buty:
     nazwa: "Buty"
     slot: 23
-    ikona: DIAMOND_BOOTS
-    klasa: BOOTS
+    ikona: LEATHER_BOOTS
+    klasa: "BOOTS"
     tryb: klasa
     krok: 2
     gradient:
-      od: "#2979ff"
-      do: "#00e5ff"
+      od: "#ffffff"
+      do: "#aaaaaa"
     enchanty:
-      protection: 24
-      unbreaking: 24
+      unbreaking: 22
+      protection: 22
     poziomy:
       11:
         cena: 1000.0
         nazwa: "Buty Aresa"
+        od: "#CCCCFF"
+        do: "#E0DFE0"
+        dye: "#EAAD37"
       12:
         cena: 2600.0
         nazwa: "Buty Kratosa"
+        od: "#CD5C5C"
+        do: "#E1CBC1"
+        dye: "#CA535A"
       13:
         cena: 6900.0
         nazwa: "Buty Posejdona"
+        od: "#00FFFF"
+        do: "#C0E9DF"
+        dye: "#28A7BB"
       14:
         cena: 18000.0
         nazwa: "Buty Hadesa"
+        od: "#C71585"
+        do: "#E0BBC7"
+        dye: "#FA9625"
       15:
         cena: 48000.0
         nazwa: "Buty Zeusa"
+        od: "#F0F02B"
+        do: "#FAFA5A"
+        dye: "#FDCD39"
       16:
         cena: 125000.0
         nazwa: "Buty Artemidy"
+        od: "#6F5CD1"
+        do: "#9E9AB5"
+        dye: "#757BB8"
   elytra:
     nazwa: "Elytra"
     slot: 24
     ikona: ELYTRA
-    klasa: ELYTRA
+    klasa: "ELYTRA"
     tryb: klasa
     krok: 2
     gradient:
-      od: "#8e2de2"
-      do: "#4a00e0"
+      od: "#ffffff"
+      do: "#aaaaaa"
     enchanty:
-      unbreaking: 24
+      unbreaking: 22
+      protection: 22
     poziomy:
       11:
         cena: 1000.0
         nazwa: "Elytra Aresa"
+        od: "#CCCCFF"
+        do: "#E0DFE0"
       12:
         cena: 2600.0
         nazwa: "Elytra Kratosa"
+        od: "#CD5C5C"
+        do: "#E1CBC1"
       13:
         cena: 6900.0
         nazwa: "Elytra Posejdona"
+        od: "#00FFFF"
+        do: "#C0E9DF"
       14:
         cena: 18000.0
         nazwa: "Elytra Hadesa"
+        od: "#C71585"
+        do: "#E0BBC7"
       15:
         cena: 48000.0
         nazwa: "Elytra Zeusa"
+        od: "#F0F02B"
+        do: "#FAFA5A"
       16:
         cena: 125000.0
         nazwa: "Elytra Artemidy"
+        od: "#6F5CD1"
+        do: "#9E9AB5"
   miecz:
     nazwa: "Miecz"
     slot: 30
-    ikona: DIAMOND_SWORD
-    klasa: SWORD
+    ikona: NETHERITE_SWORD
+    klasa: "SWORD"
     tryb: klasa
     krok: 2
     gradient:
-      od: "#ff3b3b"
-      do: "#ffb347"
+      od: "#ffffff"
+      do: "#aaaaaa"
     enchanty:
-      sharpness: 25
-      unbreaking: 24
+      sharpness: 23
+      unbreaking: 22
     poziomy:
       11:
         cena: 10000.0
         nazwa: "Miecz Aresa"
+        od: "#CCCCFF"
+        do: "#E0DFE0"
+        model: 11010
       12:
         cena: 22000.0
         nazwa: "Miecz Kratosa"
+        od: "#CD5C5C"
+        do: "#E1CBC1"
+        model: 11011
       13:
         cena: 48000.0
         nazwa: "Miecz Posejdona"
+        od: "#00FFFF"
+        do: "#C0E9DF"
+        model: 11012
       14:
         cena: 105000.0
         nazwa: "Miecz Hadesa"
+        od: "#C71585"
+        do: "#E0BBC7"
+        model: 11013
       15:
         cena: 229000.0
         nazwa: "Miecz Zeusa"
+        od: "#F0F02B"
+        do: "#FAFA5A"
+        model: 11014
       16:
         cena: 500000.0
         nazwa: "Miecz Artemidy"
+        od: "#6F5CD1"
+        do: "#9E9AB5"
+        model: 11015
   lopata:
     nazwa: "Łopata"
     slot: 31
-    ikona: DIAMOND_SHOVEL
-    klasa: SHOVEL
+    ikona: NETHERITE_SHOVEL
+    klasa: "SHOVEL"
     tryb: klasa
     krok: 2
     gradient:
-      od: "#11998e"
-      do: "#38ef7d"
+      od: "#ffffff"
+      do: "#aaaaaa"
     enchanty:
-      efficiency: 24
-      fortune: 24
-      unbreaking: 24
+      unbreaking: 20
+      fortune: 20
     poziomy:
       11:
         cena: 10000.0
         nazwa: "Łopata Aresa"
+        od: "#CCCCFF"
+        do: "#E0DFE0"
       12:
         cena: 22000.0
         nazwa: "Łopata Kratosa"
+        od: "#CD5C5C"
+        do: "#E1CBC1"
       13:
         cena: 48000.0
         nazwa: "Łopata Posejdona"
+        od: "#00FFFF"
+        do: "#C0E9DF"
       14:
         cena: 105000.0
         nazwa: "Łopata Hadesa"
+        od: "#C71585"
+        do: "#E0BBC7"
       15:
         cena: 229000.0
         nazwa: "Łopata Zeusa"
+        od: "#F0F02B"
+        do: "#FAFA5A"
       16:
         cena: 500000.0
         nazwa: "Łopata Artemidy"
+        od: "#6F5CD1"
+        do: "#9E9AB5"
   siekiera:
     nazwa: "Siekiera"
     slot: 32
-    ikona: DIAMOND_AXE
-    klasa: AXE
+    ikona: NETHERITE_AXE
+    klasa: "AXE"
     tryb: klasa
     krok: 2
     gradient:
-      od: "#ff6a00"
-      do: "#ffd200"
+      od: "#ffffff"
+      do: "#aaaaaa"
     enchanty:
-      efficiency: 24
-      fortune: 24
-      unbreaking: 24
+      efficiency: 20
+      unbreaking: 20
+      fortune: 20
     poziomy:
       11:
         cena: 10000.0
         nazwa: "Siekiera Aresa"
+        od: "#CCCCFF"
+        do: "#E0DFE0"
       12:
         cena: 22000.0
         nazwa: "Siekiera Kratosa"
+        od: "#CD5C5C"
+        do: "#E1CBC1"
       13:
         cena: 48000.0
         nazwa: "Siekiera Posejdona"
+        od: "#00FFFF"
+        do: "#C0E9DF"
       14:
         cena: 105000.0
         nazwa: "Siekiera Hadesa"
+        od: "#C71585"
+        do: "#E0BBC7"
       15:
         cena: 229000.0
         nazwa: "Siekiera Zeusa"
+        od: "#F0F02B"
+        do: "#FAFA5A"
       16:
         cena: 500000.0
         nazwa: "Siekiera Artemidy"
+        od: "#6F5CD1"
+        do: "#9E9AB5"
 szanse:
   50: 0.5
   75: 0.8

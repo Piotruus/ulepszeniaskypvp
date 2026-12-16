@@ -61,7 +61,7 @@ public class ConfirmMenu extends Menu {
         int nextLvl = nlv == null ? expectedLevel : nlv;
 
         ItemStack real = player.getInventory().getItem(idx);
-        ItemStack preview = real == null ? new ItemStack(cat.icon()) : real.clone();
+        ItemStack preview = plugin.upgrades().shopItem(cat, nextLvl);
         ItemMeta pm = preview.getItemMeta();
         if (pm != null) {
             pm.setDisplayName(plugin.upgrades().displayName(cat, nextLvl));

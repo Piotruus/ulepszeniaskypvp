@@ -18,7 +18,7 @@ public class AdminCommand implements CommandExecutor, TabCompleter {
             "dodaj", "usun", "nazwa", "lista", "enchant", "enchantusun",
             "szansa", "szansausun", "szanse", "ustawpoziom", "przeladuj");
 
-    private static final List<String> KAT_OPTS = List.of("item", "slot", "nazwa", "gradient", "tryb", "krok");
+    private static final List<String> KAT_OPTS = List.of("item", "klasa", "slot", "nazwa", "gradient", "tryb", "krok");
 
     private final UlepszeniaPlugin plugin;
 
@@ -93,6 +93,7 @@ public class AdminCommand implements CommandExecutor, TabCompleter {
                 "&e/au dodajkategorie <nazwa> <slot> &7- trzymaj item w ręce",
                 "&e/au usunkategorie <nazwa> potwierdz",
                 "&e/au kategoria <nazwa> item &7- ustaw item z ręki",
+                "&e/au kategoria <nazwa> klasa <KLASA[,KLASA]> &7- np. HEAD,HELMET",
                 "&e/au kategoria <nazwa> slot <0-53>",
                 "&e/au kategoria <nazwa> nazwa <tekst>",
                 "&e/au kategoria <nazwa> gradient <#od> <#do>",
@@ -183,6 +184,15 @@ public class AdminCommand implements CommandExecutor, TabCompleter {
                 c.setKlasa(Category.classOf(m));
                 plugin.categories().save();
                 say(s, "&aUstawiono item &f" + m.name() + "&a (klasa " + c.klasa() + ").");
+            }
+            case "klasa" -> {
+                if (a.length < 4 || !a[3].toUpperCase(Locale.ROOT).matches("[A-Z0-9_,]+")) {
+                    say(s, "&cUżycie: /au kategoria " + c.id() + " klasa <KLASA[,KLASA]> &7(np. HEAD,HELMET)");
+                    return;
+                }
+                c.setKlasa(a[3]);
+                plugin.categories().save();
+                say(s, "&aKlasy dopasowania: &f" + c.klasa());
             }
             case "slot" -> {
                 Integer v = a.length > 3 ? Format.parseInt(a[3]) : null;

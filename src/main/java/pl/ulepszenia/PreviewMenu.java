@@ -86,7 +86,7 @@ public class PreviewMenu extends Menu {
 
     private ItemStack levelItem(Category c, int lvl, int cur, Integer nextLvl) {
         Category.Level data = c.level(lvl);
-        ItemStack it = new ItemStack(c.icon());
+        ItemStack it = plugin.upgrades().shopItem(c, lvl);
         ItemMeta meta = it.getItemMeta();
         if (meta == null || data == null) return it;
 
