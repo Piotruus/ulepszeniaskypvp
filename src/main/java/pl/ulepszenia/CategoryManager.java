@@ -94,11 +94,12 @@ public class CategoryManager {
                 String to = ls.getString(k + ".do", null);
                 String dye = ls.getString(k + ".dye", null);
                 String head = ls.getString(k + ".glowa", null);
+                String itemModel = ls.getString(k + ".itemmodel", null);
                 Integer model = null;
                 if (ls.contains(k + ".model")) model = ls.getInt(k + ".model");
                 if (!Gradient.isHex(from) || !Gradient.isHex(to)) { from = null; to = null; }
                 if (!Gradient.isHex(dye)) dye = null;
-                c.levels().put(lvl, new Category.Level(price, name, from, to, dye, model, head));
+                c.levels().put(lvl, new Category.Level(price, name, from, to, dye, model, head, itemModel));
             }
         }
         return c;
@@ -129,6 +130,7 @@ public class CategoryManager {
                 if (lv.dye() != null) cfg.set(lb + ".dye", lv.dye());
                 if (lv.model() != null) cfg.set(lb + ".model", lv.model());
                 if (lv.head() != null) cfg.set(lb + ".glowa", lv.head());
+                if (lv.itemModel() != null) cfg.set(lb + ".itemmodel", lv.itemModel());
             }
         }
         for (Map.Entry<Integer, Double> e : chances.entrySet()) {

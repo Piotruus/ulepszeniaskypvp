@@ -1,6 +1,6 @@
 # Dane pluginu (dane poziomów zgodne z setami MinestarSety ★11-★16).
 # Edytuj komendami /au lub w GUI (/au edytor). Po ręcznej edycji: /au przeladuj
-# Poziom: cena, nazwa, od/do (gradient nazwy), dye (kolor zbroi), model (custom model data), glowa (tekstura base64)
+# Poziom: cena, nazwa, od/do (gradient nazwy), dye (kolor zbroi), itemmodel (model z paczki zasobów), model (custom model data), glowa (tekstura base64)
 kategorie:
   helm:
     nazwa: "Głowa"
@@ -265,37 +265,37 @@ kategorie:
         nazwa: "Miecz Aresa"
         od: "#CCCCFF"
         do: "#E0DFE0"
-        model: 11010
+        itemmodel: "ulepszenia:miecz_ares"
       12:
         cena: 22000.0
         nazwa: "Miecz Kratosa"
         od: "#CD5C5C"
         do: "#E1CBC1"
-        model: 11011
+        itemmodel: "ulepszenia:miecz_kratos"
       13:
         cena: 48000.0
         nazwa: "Miecz Posejdona"
         od: "#00FFFF"
         do: "#C0E9DF"
-        model: 11012
+        itemmodel: "ulepszenia:miecz_posejdon"
       14:
         cena: 105000.0
         nazwa: "Miecz Hadesa"
         od: "#C71585"
         do: "#E0BBC7"
-        model: 11013
+        itemmodel: "ulepszenia:miecz_hades"
       15:
         cena: 229000.0
         nazwa: "Miecz Zeusa"
         od: "#F0F02B"
         do: "#FAFA5A"
-        model: 11014
+        itemmodel: "ulepszenia:miecz_zeus"
       16:
         cena: 500000.0
         nazwa: "Miecz Artemidy"
         od: "#6F5CD1"
         do: "#9E9AB5"
-        model: 11015
+        itemmodel: "ulepszenia:miecz_artemida"
   lopata:
     nazwa: "Łopata"
     slot: 31

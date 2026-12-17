@@ -4,11 +4,39 @@
 #  lub w GUI (/au edytor) - zapisują się w kategorie.yml
 # ============================================================
 
-# Tytuły menu (kolory &)
+# Wygląd menu
 gui:
+  # true = menu z drewnianą tablicą z paczki zasobów (Ulepszenia-ResourcePack.zip).
+  # false = menu ze szklanych szyb (nie wymaga paczki). Przełączanie: /au grafika on|off
+  grafika: false
+  font: "ulepszenia:gui"
+  # Tytuł w trybie grafiki = przesunięcie (\uF820 = -32 px) + glif tła z fontu
+  grafika-tytuly:
+    glowne: "\uF820\uE000"
+    podglad: "\uF820\uE001"
+    szanse: "\uF820\uE002"
+  # Tytuły w trybie szyb (kolory &)
   tytul-glowne: "&8Ulepszanie"
   tytul-podglad: "&8Ulepszanie"
   tytul-szanse: "&8Ulepszanie - wybierz szansę"
+
+# Paczka zasobów (Ulepszenia-ResourcePack.zip) wysyłana graczom przez plugin.
+# Działa równolegle z inną paczką serwera. Wrzuć zip pod bezpośredni link (np. GitHub Releases)
+# i wpisz url oraz sha1 (podany przy paczce). Test: /au paczka
+paczka:
+  wyslij-przy-wejsciu: false
+  url: ""
+  sha1: ""
+  wymagana: false
+  komunikat: "&6Ulepszenia: paczka zasobów (menu i miecze)"
+
+# Placeholdery PlaceholderAPI (%ulepszenia_...%)
+placeholdery:
+  odswiezanie-ticki: 20
+
+# Które kategorie tworzą "set" (poziom seta = najniższy z noszonych części)
+set:
+  kategorie: [helm, napiersnik, spodnie, buty]
 
 # Maksymalna wartość pojedynczego enchantu (bezpiecznik)
 max-enchant: 255

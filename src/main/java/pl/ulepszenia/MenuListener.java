@@ -58,5 +58,6 @@ public class MenuListener implements Listener {
     @EventHandler
     public void onQuit(PlayerQuitEvent e) {
         lastClick.remove(e.getPlayer().getUniqueId());
+        plugin.artForced().remove(e.getPlayer().getUniqueId());
     }
 }

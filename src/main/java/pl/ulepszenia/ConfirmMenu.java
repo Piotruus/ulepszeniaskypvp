@@ -18,7 +18,7 @@ import java.util.concurrent.ThreadLocalRandom;
 /** Drugie menu: wybor szansy powodzenia (50% / 75% / 100%) z cenami dopasowanymi do szansy. */
 public class ConfirmMenu extends Menu {
 
-    private static final int[][] LAYOUT = {{}, {13}, {12, 14}, {11, 13, 15}, {10, 12, 14, 16}, {9, 11, 13, 15, 17}};
+    private static final int[][] LAYOUT = {{}, {13}, {12, 14}, {11, 13, 15}, {10, 12, 14, 16}, {10, 12, 13, 14, 16}};
     private static final int BACK_SLOT = 22;
     private static final int PREVIEW_SLOT = 4;
 
@@ -45,7 +45,8 @@ public class ConfirmMenu extends Menu {
             player.sendMessage(plugin.msg(idx < 0 ? "brak-przedmiotu" : "maks-poziom"));
             return;
         }
-        create(27, title("gui.tytul-szanse", "&8Ulepszanie - wybierz szansę"));
+        if (art()) createArt(27, "szanse", "\uF820\uE002");
+        else create(27, title("gui.tytul-szanse", "&8Ulepszanie - wybierz szansę"));
         render(cat, idx, next);
         player.openInventory(inv);
     }
@@ -56,7 +57,7 @@ public class ConfirmMenu extends Menu {
     }
 
     private void render(Category cat, int idx, Category.Level next) {
-        fillStyle(3);
+        if (!art()) fillStyle(3);
         Integer nlv = cat.nextLevel(expectedLevel);
         int nextLvl = nlv == null ? expectedLevel : nlv;
 
@@ -103,7 +104,7 @@ public class ConfirmMenu extends Menu {
             lore.add(can ? "&aKliknij, aby ulepszyć" : "&cNie stać Cię na tę opcję");
             inv.setItem(slots[i], itemL(mat, col + "&l" + ch.percent() + "% szans", lore));
         }
-        inv.setItem(BACK_SLOT, item(Material.ARROW, "&7Powrót"));
+        if (!art()) inv.setItem(BACK_SLOT, item(Material.ARROW, "&7Powrót"));
     }
 
     private double refundPercent() {

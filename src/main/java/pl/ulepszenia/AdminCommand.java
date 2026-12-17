@@ -15,7 +15,7 @@ public class AdminCommand implements CommandExecutor, TabCompleter {
 
     private static final List<String> SUBS = List.of(
             "pomoc", "edytor", "kategorie", "dodajkategorie", "usunkategorie", "kategoria",
-            "dodaj", "usun", "nazwa", "lista", "enchant", "enchantusun",
+            "dodaj", "usun", "nazwa", "lista", "enchant", "enchantusun", "grafika", "testpack", "paczka",
             "szansa", "szansausun", "szanse", "ustawpoziom", "przeladuj");
 
     private static final List<String> KAT_OPTS = List.of("item", "klasa", "slot", "nazwa", "gradient", "tryb", "krok");
@@ -71,6 +71,25 @@ public class AdminCommand implements CommandExecutor, TabCompleter {
                 case "szansausun" -> chanceRemove(s, a);
                 case "szanse" -> listChances(s);
                 case "ustawpoziom" -> setLevel(s, a);
+                case "testpack" -> testPack(s);
+                case "paczka" -> {
+                    if (!(s instanceof Player p)) {
+                        say(s, "&cTylko dla graczy.");
+                        return true;
+                    }
+                    String err = plugin.packSender().send(p);
+                    say(s, err == null ? "&aWysłano paczkę - zaakceptuj ją w oknie gry." : "&c" + err);
+                }
+                case "grafika" -> {
+                    if (a.length < 2 || !(a[1].equalsIgnoreCase("on") || a[1].equalsIgnoreCase("off"))) {
+                        say(s, "&cUżycie: /au grafika <on|off> &7(obecnie: " + (plugin.getConfig().getBoolean("gui.grafika", false) ? "on" : "off") + ")");
+                        return true;
+                    }
+                    boolean on = a[1].equalsIgnoreCase("on");
+                    plugin.getConfig().set("gui.grafika", on);
+                    plugin.saveConfig();
+                    say(s, on ? "&aWłączono menu z grafiką (wymaga paczki zasobów)." : "&aWyłączono grafikę - menu w stylu szyb.");
+                }
                 case "przeladuj" -> {
                     plugin.reload();
                     say(s, "&aPrzeładowano konfigurację i kategorie.");
@@ -108,6 +127,9 @@ public class AdminCommand implements CommandExecutor, TabCompleter {
                 "&e/au szansa <procent> <mnożnik ceny> &7- np. 50 0.5",
                 "&e/au szansausun <procent> &8| &e/au szanse",
                 "&e/au ustawpoziom <poziom> &7- ustaw poziom itemowi z ręki",
+                "&e/au grafika <on|off> &7- menu z tablicą z paczki zasobów",
+                "&e/au testpack &7- test paczki (miecze + menu z grafiką tylko dla Ciebie)",
+                "&e/au paczka &7- wyślij sobie paczkę z paczka.url",
                 "&e/au przeladuj"
         };
         for (String l : lines) s.sendMessage(Format.c(l));
@@ -362,6 +384,34 @@ public class AdminCommand implements CommandExecutor, TabCompleter {
         }
     }
 
+    /** Test paczki: daje miecze bogow (item_model) i otwiera menu z grafika tylko dla tego gracza. */
+    private void testPack(CommandSender s) {
+        if (!(s instanceof Player p)) {
+            say(s, "&cTylko dla graczy.");
+            return;
+        }
+        Category c = plugin.categories().get("miecz");
+        if (c == null || c.levels().isEmpty()) {
+            say(s, "&cBrak kategorii 'miecz' z poziomami.");
+            return;
+        }
+        int given = 0;
+        for (Integer lvl : c.levels().keySet()) {
+            Category.Level data = c.level(lvl);
+            if (data == null || (data.itemModel() == null && data.model() == null)) continue;
+            ItemStack it = new ItemStack(Material.NETHERITE_SWORD);
+            if (plugin.upgrades().apply(it, c, lvl)) {
+                p.getInventory().addItem(it);
+                given++;
+            }
+        }
+        say(s, "&7Dostałeś &f" + given + " &7mieczy. Jeśli wyglądają jak ZWYKŁE netherytowe miecze, paczka nie jest załadowana");
+        say(s, "&7(klient musi być 1.21.4+ i mieć włączoną paczkę; wyślij ją: &f/au paczka&7).");
+        plugin.artForced().add(p.getUniqueId());
+        say(s, "&7Otwieram menu z grafiką tylko dla Ciebie. Jeśli widzisz kwadraciki/brak tła = paczka nie działa.");
+        new MainMenu(plugin, p).open();
+    }
+
     private void setLevel(CommandSender s, String[] a) {
         if (!(s instanceof Player p)) {
             say(s, "&cTylko dla graczy.");
@@ -410,6 +460,8 @@ public class AdminCommand implements CommandExecutor, TabCompleter {
 
         if (a.length == 1) {
             out.addAll(SUBS);
+        } else if (a.length == 2 && a[0].equalsIgnoreCase("grafika")) {
+            out.addAll(List.of("on", "off"));
         } else {
             String sub = a[0].toLowerCase(Locale.ROOT);
             if (a.length == 2) {

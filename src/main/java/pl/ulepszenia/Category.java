@@ -13,17 +13,17 @@ import java.util.TreeMap;
 public class Category {
 
     /** Poziom: cena, opcjonalna nazwa, gradient nazwy, kolor skorzanej zbroi, model, tekstura glowy (base64). */
-    public record Level(double price, String name, String from, String to, String dye, Integer model, String head) {
+    public record Level(double price, String name, String from, String to, String dye, Integer model, String head, String itemModel) {
         public Level(double price, String name) {
-            this(price, name, null, null, null, null, null);
+            this(price, name, null, null, null, null, null, null);
         }
 
         public Level withPrice(double p) {
-            return new Level(p, name, from, to, dye, model, head);
+            return new Level(p, name, from, to, dye, model, head, itemModel);
         }
 
         public Level withName(String n) {
-            return new Level(price, n, from, to, dye, model, head);
+            return new Level(price, n, from, to, dye, model, head, itemModel);
         }
     }
 

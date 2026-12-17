@@ -12,8 +12,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Podglad wszystkich poziomow kategorii (PPM). Poziomy uklada sie automatycznie na srodku
- * (do 28 na strone), strzalki stron w rogach (45 i 53), przycisk powrotu pod slotem 49.
+ * Podglad wszystkich poziomow kategorii (PPM). Poziomy ukladaja sie od slotu 10 (7 w rzedzie,
+ * do 28 na strone), strzalki stron w rogach (45 i 53), powrot = slot 49.
  */
 public class PreviewMenu extends Menu {
 
@@ -35,7 +35,8 @@ public class PreviewMenu extends Menu {
     public void open() {
         Category c = plugin.categories().get(catId);
         if (c == null) return;
-        create(54, title("gui.tytul-podglad", "&8Ulepszanie"));
+        if (art()) createArt(54, "podglad", "\uF820\uE001");
+        else create(54, title("gui.tytul-podglad", "&8Ulepszanie"));
         render(c);
         player.openInventory(inv);
     }
@@ -44,23 +45,16 @@ public class PreviewMenu extends Menu {
         return Math.max(1, (c.levels().size() + PER_PAGE - 1) / PER_PAGE);
     }
 
-    /** Pozycje elementow na stronie: wysrodkowane w poziomie i w pionie (7 kolumn x 4 rzedy). */
+    /** Pozycje elementow na stronie: od slotu 10, 7 w rzedzie (10-16, 19-25, 28-34, 37-43). */
     static int[] layout(int count) {
-        int[] pos = new int[count];
-        if (count <= 0) return pos;
-        int rows = (count + 6) / 7;
-        int startRow = 1 + (4 - rows) / 2;
-        int k = 0;
-        for (int r = 0; r < rows; r++) {
-            int n = Math.min(7, count - r * 7);
-            int startCol = 1 + (7 - n) / 2;
-            for (int j = 0; j < n; j++) pos[k++] = (startRow + r) * 9 + startCol + j;
-        }
+        int n = Math.max(0, Math.min(count, GRID.length));
+        int[] pos = new int[n];
+        System.arraycopy(GRID, 0, pos, 0, n);
         return pos;
     }
 
     private void render(Category c) {
-        fillStyle(6);
+        if (!art()) fillStyle(6);
         int pages = pages(c);
         page = Math.max(0, Math.min(page, pages - 1));
 
@@ -76,10 +70,12 @@ public class PreviewMenu extends Menu {
             inv.setItem(pos[i], levelItem(c, lv.get(from + i), cur, nextLvl));
         }
 
-        inv.setItem(4, item(Material.OAK_SIGN, "&6&l" + c.display(),
-                "&7Strona &f" + (page + 1) + "&7/&f" + pages,
-                "&7Twój poziom: " + (cur > 0 ? "&6★" + cur : "&8brak")));
-        inv.setItem(BACK, item(Material.BARRIER, "&c&lPowrót"));
+        if (!art()) {
+            inv.setItem(4, item(Material.OAK_SIGN, "&6&l" + c.display(),
+                    "&7Strona &f" + (page + 1) + "&7/&f" + pages,
+                    "&7Twój poziom: " + (cur > 0 ? "&6★" + cur : "&8brak")));
+            inv.setItem(BACK, item(Material.BARRIER, "&c&lPowrót"));
+        }
         if (page > 0) inv.setItem(PREV, item(Material.SPECTRAL_ARROW, "&e« Poprzednia strona"));
         if (page < pages - 1) inv.setItem(NEXT, item(Material.SPECTRAL_ARROW, "&eNastępna strona »"));
     }

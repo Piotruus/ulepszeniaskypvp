@@ -22,20 +22,23 @@ public class MainMenu extends Menu {
 
     @Override
     public void open() {
-        create(54, title("gui.tytul-glowne", "&8Ulepszanie"));
+        if (art()) createArt(54, "glowne", "\uF820\uE000");
+        else create(54, title("gui.tytul-glowne", "&8Ulepszanie"));
         render();
         player.openInventory(inv);
         player.playSound(player.getLocation(), Sound.BLOCK_ENDER_CHEST_OPEN, 0.6f, 1.4f);
     }
 
     private void render() {
-        fillStyle(6);
-        inv.setItem(INFO_SLOT, info());
+        if (!art()) {
+            fillStyle(6);
+            inv.setItem(INFO_SLOT, info());
+        }
         for (Category c : plugin.categories().all()) {
             if (c.slot() < 0 || c.slot() > 53 || c.slot() == CLOSE_SLOT) continue;
             inv.setItem(c.slot(), icon(c));
         }
-        inv.setItem(CLOSE_SLOT, item(Material.BARRIER, "&c&lZamknij"));
+        if (!art()) inv.setItem(CLOSE_SLOT, item(Material.BARRIER, "&c&lZamknij"));
     }
 
     private ItemStack info() {

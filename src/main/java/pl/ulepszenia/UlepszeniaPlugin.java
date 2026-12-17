@@ -14,6 +14,9 @@ public class UlepszeniaPlugin extends JavaPlugin {
     private CategoryManager categories;
     private UpgradeManager upgrades;
     private PromptManager prompts;
+    private Snapshots snapshots;
+    private PackSender packSender;
+    private final java.util.Set<java.util.UUID> artForced = java.util.concurrent.ConcurrentHashMap.newKeySet();
 
     @Override
     public void onEnable() {
@@ -29,9 +32,23 @@ public class UlepszeniaPlugin extends JavaPlugin {
         categories.load();
         upgrades = new UpgradeManager(this);
         prompts = new PromptManager(this);
+        snapshots = new Snapshots(this);
+        packSender = new PackSender(this);
 
         getServer().getPluginManager().registerEvents(new MenuListener(this), this);
         getServer().getPluginManager().registerEvents(prompts, this);
+        getServer().getPluginManager().registerEvents(snapshots, this);
+        getServer().getPluginManager().registerEvents(packSender, this);
+        snapshots.start();
+
+        if (getServer().getPluginManager().getPlugin("PlaceholderAPI") != null) {
+            try {
+                new UlepszeniaExpansion(this).register();
+                getLogger().info("Zarejestrowano placeholdery PlaceholderAPI (%ulepszenia_...%).");
+            } catch (Throwable t) {
+                getLogger().warning("Nie udalo sie zarejestrowac placeholderow: " + t);
+            }
+        }
 
         PluginCommand ulepsz = getCommand("ulepsz");
         if (ulepsz != null) ulepsz.setExecutor(new UlepszCommand(this));
@@ -71,6 +88,10 @@ public class UlepszeniaPlugin extends JavaPlugin {
     public CategoryManager categories() { return categories; }
     public UpgradeManager upgrades() { return upgrades; }
     public PromptManager prompts() { return prompts; }
+    public Snapshots snapshots() { return snapshots; }
+    public PackSender packSender() { return packSender; }
+    /** Gracze, ktorym wymuszono menu z grafika (komenda /au testpack) do wyjscia z serwera. */
+    public java.util.Set<java.util.UUID> artForced() { return artForced; }
 
     public String prefix() {
         return ChatColor.translateAlternateColorCodes('&', getConfig().getString("wiadomosci.prefix", ""));

@@ -77,6 +77,20 @@ public class UpgradeManager {
         return Math.max(0, l);
     }
 
+    /** Zapisane w przedmiocie: kategoria + poziom. */
+    public record Tag(String category, int level) {}
+
+    public Tag readTag(ItemStack item) {
+        if (item == null || !item.hasItemMeta()) return null;
+        ItemMeta meta = item.getItemMeta();
+        if (meta == null) return null;
+        PersistentDataContainer pdc = meta.getPersistentDataContainer();
+        String c = pdc.get(keyCat, PersistentDataType.STRING);
+        Integer l = pdc.get(keyLevel, PersistentDataType.INTEGER);
+        if (c == null || l == null || l < 1) return null;
+        return new Tag(c, l);
+    }
+
     /**
      * Slot przedmiotu kategorii w ekwipunku gracza (0-35 inventory, 36-39 zbroja, 40 offhand).
      * Priorytet: przedmiot w rece, potem najwyzszy poziom. Enderchest nie jest skanowany.
@@ -180,6 +194,14 @@ public class UpgradeManager {
 
     private void decorate(ItemMeta meta, Category.Level data) {
         if (data == null) return;
+        if (data.itemModel() != null) {
+            try {
+                NamespacedKey key = NamespacedKey.fromString(data.itemModel());
+                if (key != null) meta.setItemModel(key);
+            } catch (RuntimeException ignored) {
+                // starsza wersja API - pomijamy
+            }
+        }
         if (data.model() != null) {
             try {
                 meta.setCustomModelData(data.model());

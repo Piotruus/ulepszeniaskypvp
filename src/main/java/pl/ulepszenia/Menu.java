@@ -1,5 +1,8 @@
 package pl.ulepszenia;
 
+import net.kyori.adventure.key.Key;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -56,6 +59,24 @@ public abstract class Menu implements InventoryHolder {
 
     protected void create(int size, String title) {
         inv = Bukkit.createInventory(this, size, title);
+    }
+
+    /** Tryb z grafika (tablica z paczki zasobow) - wlaczany w config.yml: gui.grafika. */
+    protected boolean art() {
+        return plugin.getConfig().getBoolean("gui.grafika", false) || plugin.artForced().contains(player.getUniqueId());
+    }
+
+    /** Menu z tlem z paczki zasobow: tytul = glif z fontu (z przesunieciem), kolor bialy. */
+    protected void createArt(int size, String key, String defaultGlyph) {
+        String glyph = plugin.getConfig().getString("gui.grafika-tytuly." + key, defaultGlyph);
+        String font = plugin.getConfig().getString("gui.font", "ulepszenia:gui");
+        try {
+            Component title = Component.text(glyph).color(NamedTextColor.WHITE).font(Key.key(font));
+            inv = Bukkit.createInventory(this, size, title);
+        } catch (RuntimeException ex) {
+            plugin.getLogger().warning("Zly font menu '" + font + "': " + ex.getMessage());
+            inv = Bukkit.createInventory(this, size, Format.c("&8Ulepszanie"));
+        }
     }
 
     protected void later(Runnable r) {

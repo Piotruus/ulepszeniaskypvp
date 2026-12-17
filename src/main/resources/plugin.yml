@@ -3,6 +3,7 @@ version: ${project.version}
 main: pl.ulepszenia.UlepszeniaPlugin
 api-version: "1.21"
 depend: [Vault]
+softdepend: [PlaceholderAPI]
 description: Ulepszanie sprzetu z kategoriami, szansami i edytorem w GUI.
 commands:
   ulepsz:
