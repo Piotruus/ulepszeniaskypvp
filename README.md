@@ -1,15 +1,15 @@
-# Ulepszenia 2.4.0
+# Ulepszenia 2.5.0
 
-Plugin Paper 1.21.4 (Java 21): ulepszanie sprzętu z kategoriami (poziomy ★10–★21), edytorem w GUI,
+Plugin Paper 1.21.4 (Java 21): ulepszanie sprzętu z kategoriami (poziomy ★10–★25), edytorem w GUI,
 placeholderami PlaceholderAPI i opcjonalną grafiką menu z paczki zasobów. Wymaga Vault + pluginu ekonomii.
 
 ```
-mvn clean package   ->  target/Ulepszenia-2.4.0.jar
+mvn clean package   ->  target/Ulepszenia-2.5.0.jar
 ```
 
 ## Instalacja
 1. Skasuj stary folder `plugins/Ulepszenia`, wgraj jar, zrestartuj serwer.
-2. Paczka zasobów `Ulepszenia-ResourcePack.zip` (SHA1 `551ba8c6951ef797ee0e6fa311b388bd6bf76f19`): wklej folder `assets/ulepszenia` do paczki serwera
+2. Paczka zasobów `Ulepszenia-ResourcePack.zip` (SHA1 `380c10fe4b340ccaebf6484dded3ede45f3e1d91`): wklej folder `assets/ulepszenia` do paczki serwera
    albo wrzuć zip pod bezpośredni link i wpisz `paczka.url`, `paczka.sha1` w `config.yml`.
 3. `/au testpack` – daje 12 mieczy i otwiera menu z grafiką tylko dla Ciebie. Gdy działa: `/au grafika on`.
 
@@ -20,6 +20,8 @@ Po każdym ulepszeniu tytuł i wiadomość na ekranie; od poziomu `ogloszenia.od
 ## Ceny
 Zestaw (głowa, napierśnik, spodnie, buty): ★10 = 1k$ ... ★21 = 8.4M$. Elytra = ceny zestawu +30%.
 Miecz, siekiera, łopata: ★10 = 4.1k$ ... ★21 = 20M$ (pośrednie poziomy rosną równomiernie).
+
+Poziomy ★22–★25 to szkic (nazwy Minotaura, Cerbera, Pegaza, Tytana; ceny ×2 na poziom, enchanty +2) - nazwy podmienisz komendą `/au nazwa`.
 
 ## Admin (`/au`, uprawnienie `ulepszenia.admin`)
 `/au pomoc` – wszystkie komendy, `/au edytor` – edytor w GUI.
