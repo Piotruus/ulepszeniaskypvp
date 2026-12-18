@@ -16,7 +16,11 @@ public class CategoryManager {
 
     private final UlepszeniaPlugin plugin;
     private final Map<String, Category> categories = new LinkedHashMap<>();
+    private final List<Chance> chances = new ArrayList<>();
     private File file;
+
+    /** Opcja szansy powodzenia: procent (1-100) i mnoznik ceny poziomu (cena * mnoznik). */
+    public record Chance(int percent, double mult) {}
 
     public CategoryManager(UlepszeniaPlugin plugin) {
         this.plugin = plugin;
@@ -30,6 +34,7 @@ public class CategoryManager {
         YamlConfiguration cfg = YamlConfiguration.loadConfiguration(file);
 
         categories.clear();
+        loadChances(cfg);
 
         ConfigurationSection root = cfg.getConfigurationSection("kategorie");
         if (root != null) {
@@ -92,6 +97,7 @@ public class CategoryManager {
 
     public synchronized void save() {
         YamlConfiguration cfg = new YamlConfiguration();
+        for (Chance ch : chances) cfg.set("szanse." + ch.percent(), ch.mult());
         for (Category c : categories.values()) {
             String b = "kategorie." + c.id();
             cfg.set(b + ".nazwa", c.display());
@@ -123,6 +129,57 @@ public class CategoryManager {
         } catch (IOException ex) {
             plugin.getLogger().severe("Nie udalo sie zapisac kategorie.yml: " + ex.getMessage());
         }
+    }
+
+    // ------------------------------------------------------------ szanse
+
+    /** Wczytuje sekcje 'szanse' (klucz = procent, wartosc = mnoznik ceny). Brak sekcji = 50/75/100. */
+    private void loadChances(YamlConfiguration cfg) {
+        chances.clear();
+        ConfigurationSection cs = cfg.getConfigurationSection("szanse");
+        if (cs != null) {
+            for (String k : cs.getKeys(false)) {
+                Integer pct = Format.parseInt(k);
+                if (pct == null || pct < 1 || pct > 100) continue;
+                double mult = cs.getDouble(k, pct / 100.0);
+                if (mult < 0) mult = 0;
+                chances.add(new Chance(pct, mult));
+            }
+        }
+        if (chances.isEmpty()) {
+            chances.add(new Chance(50, 0.5));
+            chances.add(new Chance(75, 0.75));
+            chances.add(new Chance(100, 1.0));
+        }
+        chances.sort(Comparator.comparingInt(Chance::percent));
+    }
+
+    /** Dostepne szanse, od najnizszej do najwyzszej. */
+    public List<Chance> chances() {
+        return Collections.unmodifiableList(chances);
+    }
+
+    /** Cena ulepszenia dla wybranej szansy. */
+    public double price(double base, Chance ch) {
+        if (ch == null) return base;
+        return Math.round(base * ch.mult() * 100.0) / 100.0;
+    }
+
+    public synchronized String setChance(int percent, double mult) {
+        if (percent < 1 || percent > 100) return "Szansa musi być z zakresu 1-100.";
+        if (mult < 0) return "Mnożnik ceny nie może być ujemny.";
+        chances.removeIf(c -> c.percent() == percent);
+        chances.add(new Chance(percent, mult));
+        chances.sort(Comparator.comparingInt(Chance::percent));
+        save();
+        return null;
+    }
+
+    public synchronized String removeChance(int percent) {
+        if (chances.size() <= 1) return "Musi zostać co najmniej jedna szansa.";
+        if (!chances.removeIf(c -> c.percent() == percent)) return "Nie ma szansy " + percent + "%.";
+        save();
+        return null;
     }
 
     // ------------------------------------------------------------ odczyt
