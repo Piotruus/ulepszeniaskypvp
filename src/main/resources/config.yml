@@ -14,11 +14,9 @@ gui:
   grafika-tytuly:
     glowne: "\uF820\uE000"
     podglad: "\uF820\uE001"
-    szanse: "\uF820\uE002"
   # Tytuły w trybie szyb (kolory &)
   tytul-glowne: "&8Ulepszanie"
   tytul-podglad: "&8Ulepszanie"
-  tytul-szanse: "&8Ulepszanie - wybierz szansę"
 
 # Paczka zasobów (Ulepszenia-ResourcePack.zip) wysyłana graczom przez plugin.
 # Działa równolegle z inną paczką serwera. Wrzuć zip pod bezpośredni link (np. GitHub Releases)
@@ -44,17 +42,10 @@ max-enchant: 255
 # Minimalny odstęp między kliknięciami w menu (ms) - ochrona przed double-click
 cooldown-klikniecia-ms: 200
 
-# Co się dzieje przy nieudanym ulepszeniu
-porazka:
-  # ile % ceny wraca do gracza po porażce (0 = nic nie wraca)
-  zwrot-procent: 0
-
-# Ogłoszenie dla WSZYSTKICH graczy (tytuł na ekranie + czat), gdy komuś uda się
-# ulepszenie z niską szansą
+# Ogłoszenie dla WSZYSTKICH graczy (tytuł na ekranie + czat + dźwięk) przy wysokich poziomach
 ogloszenia:
   wlaczone: true
-  # ogłaszaj sukcesy z szansą <= tej wartości (50 = tylko szansa 50%)
-  maks-szansa: 50
+  od-poziomu: 16
 
 # Wygląd enchantów w opisie przedmiotu (gradient od -> do, format #RRGGBB)
 # Enchanty bez wpisu dostają domyślny, szary gradient.
@@ -84,15 +75,11 @@ wiadomosci:
   brak-kasy: "&cNie stać Cię! Potrzebujesz &e{cena}&c."
   przedmiot-zmieniony: "&cTwój przedmiot się zmienił. Otwórz menu ponownie."
 
-  # {przedmiot} = pełna nazwa z gradientem, {poziom}, {szansa}, {cena}, {gracz}
+  # {przedmiot} = pełna nazwa z gradientem, {poziom}, {cena}, {gracz}
   sukces-czat: "&2Ulepszono {przedmiot} &2na poziom &f{poziom}"
   sukces-tytul: "&a&l✔ ULEPSZONO!"
   sukces-podtytul: "&2Ulepszono {przedmiot} &2na poziom &f{poziom}"
 
-  porazka-czat: "&cNie udało się ulepszyć {przedmiot}&c! &7(szansa {szansa}%) &cStraciłeś &e{cena}&c."
-  porazka-tytul: "&c&l✘ NIEPOWODZENIE"
-  porazka-podtytul: "&cUlepszenie {przedmiot} &cnie powiodło się &7({szansa}%)"
-
-  ogloszenie-czat: "&6&l✦ &e{gracz} &6ulepszył {przedmiot} &6na poziom &f{poziom} &6z szansą &c{szansa}%&6!"
+  ogloszenie-czat: "&6&l✦ &e{gracz} &6ulepszył {przedmiot} &6na poziom &f{poziom}&6!"
   ogloszenie-tytul: "&6&l✦ &e&l{gracz} &6&l✦"
-  ogloszenie-podtytul: "&eulepszył {przedmiot} &ena poziom &f{poziom} &7(&c{szansa}%&7)"
+  ogloszenie-podtytul: "&eulepszył {przedmiot} &ena poziom &f{poziom}"

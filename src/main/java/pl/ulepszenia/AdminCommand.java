@@ -16,7 +16,7 @@ public class AdminCommand implements CommandExecutor, TabCompleter {
     private static final List<String> SUBS = List.of(
             "pomoc", "edytor", "kategorie", "dodajkategorie", "usunkategorie", "kategoria",
             "dodaj", "usun", "nazwa", "lista", "enchant", "enchantusun", "grafika", "testpack", "paczka",
-            "szansa", "szansausun", "szanse", "ustawpoziom", "przeladuj");
+            "ustawpoziom", "przeladuj");
 
     private static final List<String> KAT_OPTS = List.of("item", "klasa", "slot", "nazwa", "gradient", "tryb", "krok");
 
@@ -67,9 +67,6 @@ public class AdminCommand implements CommandExecutor, TabCompleter {
                 case "lista" -> listLevels(s, a);
                 case "enchant" -> enchant(s, a);
                 case "enchantusun" -> enchantRemove(s, a);
-                case "szansa" -> chance(s, a);
-                case "szansausun" -> chanceRemove(s, a);
-                case "szanse" -> listChances(s);
                 case "ustawpoziom" -> setLevel(s, a);
                 case "testpack" -> testPack(s);
                 case "paczka" -> {
@@ -124,8 +121,6 @@ public class AdminCommand implements CommandExecutor, TabCompleter {
                 "&e/au lista [kategoria] &7- poziomy i ceny",
                 "&e/au enchant <kategoria> <enchant> <baza> &7- np. sharpness 25",
                 "&e/au enchantusun <kategoria> <enchant>",
-                "&e/au szansa <procent> <mnożnik ceny> &7- np. 50 0.5",
-                "&e/au szansausun <procent> &8| &e/au szanse",
                 "&e/au ustawpoziom <poziom> &7- ustaw poziom itemowi z ręki",
                 "&e/au grafika <on|off> &7- menu z tablicą z paczki zasobów",
                 "&e/au testpack &7- test paczki (miecze + menu z grafiką tylko dla Ciebie)",
@@ -353,35 +348,6 @@ public class AdminCommand implements CommandExecutor, TabCompleter {
         Category c = cat(s, a[1]);
         if (c == null) return;
         result(s, plugin.categories().removeEnchant(c, a[2]), "Usunięto enchant.");
-    }
-
-    private void chance(CommandSender s, String[] a) {
-        if (a.length < 3) {
-            say(s, "&cUżycie: /au szansa <procent> <mnożnik ceny> &7(np. 50 0.5)");
-            return;
-        }
-        Integer p = Format.parseInt(a[1]);
-        Double m = Format.parseMoney(a[2]);
-        if (p == null || m == null) {
-            say(s, "&cPodaj liczby.");
-            return;
-        }
-        result(s, plugin.categories().setChance(p, m), "Szansa " + p + "% = cena x" + m + ".");
-    }
-
-    private void chanceRemove(CommandSender s, String[] a) {
-        Integer p = a.length > 1 ? Format.parseInt(a[1]) : null;
-        if (p == null) {
-            say(s, "&cUżycie: /au szansausun <procent>");
-            return;
-        }
-        result(s, plugin.categories().removeChance(p), "Usunięto szansę " + p + "%.");
-    }
-
-    private void listChances(CommandSender s) {
-        for (CategoryManager.Chance ch : plugin.categories().chances()) {
-            s.sendMessage(Format.c("&7  &f" + ch.percent() + "% &7= cena bazowa x&f" + ch.multiplier()));
-        }
     }
 
     /** Test paczki: daje miecze bogow (item_model) i otwiera menu z grafika tylko dla tego gracza. */

@@ -8,7 +8,7 @@ public final class Format {
 
     private Format() {}
 
-    /** 4096000 -> $4.1M */
+    /** 4096000 -> 4.1M$ */
     public static String money(double v) {
         String[] suf = {"", "k", "M", "B", "T"};
         int i = 0;
@@ -19,7 +19,7 @@ public final class Format {
         }
         String s = String.format(Locale.US, "%.1f", x);
         if (s.endsWith(".0")) s = s.substring(0, s.length() - 2);
-        return "$" + s + suf[i];
+        return s + suf[i] + "$";
     }
 
     /** Kolory &, bez kursywy (prefiks &r). */

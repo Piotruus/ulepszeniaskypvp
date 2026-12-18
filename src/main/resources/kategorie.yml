@@ -1,6 +1,6 @@
-# Dane pluginu (dane poziomów zgodne z setami MinestarSety ★11-★16).
-# Edytuj komendami /au lub w GUI (/au edytor). Po ręcznej edycji: /au przeladuj
-# Poziom: cena, nazwa, od/do (gradient nazwy), dye (kolor zbroi), itemmodel (model z paczki zasobów), model (custom model data), glowa (tekstura base64)
+# Dane pluginu (poziomy ★10-★21 jak w setach MinestarSety). Edytuj komendami /au lub w GUI (/au edytor).
+# Po ręcznej edycji: /au przeladuj
+# Poziom: cena, nazwa, od/do (gradient nazwy), dye (kolor zbroi), itemmodel (model z paczki zasobów), glowa (tekstura base64)
 kategorie:
   helm:
     nazwa: "Głowa"
@@ -13,35 +13,41 @@ kategorie:
       od: "#ffffff"
       do: "#aaaaaa"
     enchanty:
-      unbreaking: 22
-      protection: 22
+      unbreaking: 20
+      protection: 20
     poziomy:
-      11:
+      10:
         cena: 1000.0
+        nazwa: "Głowa Achillesa"
+        od: "#9A7F36"
+        do: "#D9D3BD"
+        glowa: "ewogICJ0aW1lc3RhbXAiIDogMTYyMzA0OTY0NzYwMCwKICAicHJvZmlsZUlkIiA6ICIwNWQ0NTNiZWE0N2Y0MThiOWI2ZDUzODg0MWQxMDY2MCIsCiAgInByb2ZpbGVOYW1lIiA6ICJFY2hvcnJhIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2Q5OGRmNjY4Y2FhOTdiYWMyZjhkZWU0NjIwNjdiZTBiYmYyNDFjNzQ2MzZjNTEzZDJjYTZkZjk3ZjI5NmY1MmYiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ=="
+      11:
+        cena: 2500.0
         nazwa: "Głowa Aresa"
         od: "#CCCCFF"
         do: "#E0DFE0"
         glowa: "ewogICJ0aW1lc3RhbXAiIDogMTYxOTg4MDIzNDE0NywKICAicHJvZmlsZUlkIiA6ICI3NTE0NDQ4MTkxZTY0NTQ2OGM5NzM5YTZlMzk1N2JlYiIsCiAgInByb2ZpbGVOYW1lIiA6ICJUaGFua3NNb2phbmciLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvY2VjNzIzZjE5M2ZhNmY5NDFkMTkwMmY5ODYyM2U5ODEwNzk4MDk3ZWQyOGZlYjQxODVjNThkNWM5MGRkMjU3NSIKICAgIH0KICB9Cn0="
       12:
-        cena: 2600.0
+        cena: 5600.0
         nazwa: "Głowa Kratosa"
         od: "#CD5C5C"
         do: "#E1CBC1"
         glowa: "ewogICJ0aW1lc3RhbXAiIDogMTczODQwMDAzMTM3OCwKICAicHJvZmlsZUlkIiA6ICI2NDU4Mjc0MjEyNDg0MDY0YTRkMDBlNDdjZWM4ZjcyZSIsCiAgInByb2ZpbGVOYW1lIiA6ICJUaDNtMXMiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvM2YxYzA4ODUzMDUwODQ3M2QwMjdiNDI4ZGMwZGNjMTA5ZWQ1OWVhNzgxNzhjMGY1YmIyYmJjMmVhZWFkYTRjOCIKICAgIH0KICB9Cn0="
       13:
-        cena: 6900.0
+        cena: 11300.0
         nazwa: "Głowa Posejdona"
         od: "#00FFFF"
         do: "#C0E9DF"
         glowa: "ewogICJ0aW1lc3RhbXAiIDogMTYyMTcwOTAwMjI2NSwKICAicHJvZmlsZUlkIiA6ICI3NzI3ZDM1NjY5Zjk0MTUxODAyM2Q2MmM2ODE3NTkxOCIsCiAgInByb2ZpbGVOYW1lIiA6ICJsaWJyYXJ5ZnJlYWsiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzU2Zjc2MWZiNjIwODg4OTcyOWEyOTY0ZGE3ZjBmOGZhYmFkZmY3ZDI2NzNlZGZiZmQ4ODg0MmExYzAzYmMzMSIKICAgIH0KICB9Cn0="
       14:
-        cena: 18000.0
+        cena: 20000.0
         nazwa: "Głowa Hadesa"
         od: "#C71585"
         do: "#E0BBC7"
         glowa: "ewogICJ0aW1lc3RhbXAiIDogMTY3NjA1NzY4NTQ2NiwKICAicHJvZmlsZUlkIiA6ICIwMGZiNTRiOWI4NDA0YTA0YTViMmJhMzBlYzBlYTAxMiIsCiAgInByb2ZpbGVOYW1lIiA6ICJrbGxveWQ3MCIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS81NGNjMDY3MTczMDg1YzRjMWZjNTkwMDFkMzEzOWQ0ZTNkYzIwMjc5MTY0OTg0NGYxYTEyOGFhNTMwZWQ1YzdjIiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0="
       15:
-        cena: 48000.0
+        cena: 50000.0
         nazwa: "Głowa Zeusa"
         od: "#F0F02B"
         do: "#FAFA5A"
@@ -52,6 +58,36 @@ kategorie:
         od: "#6F5CD1"
         do: "#9E9AB5"
         glowa: "ewogICJ0aW1lc3RhbXAiIDogMTc3ODMyMTMxOTk4NywKICAicHJvZmlsZUlkIiA6ICI0NTlhYTA1MmYxMTI0ZmFjYWQ3Y2Y4YjUwM2I2NzJiNiIsCiAgInByb2ZpbGVOYW1lIiA6ICJIdXpoYW4iLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzk2OWE4ZGJjZmM5NGZlNjRiNDMzODEyOTc3MDU0OTA5ZDkxNGNhODgyOWY1MjY5NmZlODg4ZDY5OTMwMTQzNCIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9"
+      17:
+        cena: 312500.0
+        nazwa: "Głowa Satyra"
+        od: "#EDDF8A"
+        do: "#C3F28E"
+        glowa: "ewogICJ0aW1lc3RhbXAiIDogMTYzMzM5NzU3NDk0MiwKICAicHJvZmlsZUlkIiA6ICI1NjY3NWIyMjMyZjA0ZWUwODkxNzllOWM5MjA2Y2ZlOCIsCiAgInByb2ZpbGVOYW1lIiA6ICJUaGVJbmRyYSIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9mNmM0MTIyODIxOGFkMDZjNWFhOTdiZWExM2Q2YWRhZmU5YzAxMWQ5NmU2NWEyNWZhYjRhNmFjOTA3ZjdkMjgyIgogICAgfQogIH0KfQ=="
+      18:
+        cena: 775000.0
+        nazwa: "Głowa Feniksa"
+        od: "#D73104"
+        do: "#F66C09"
+        glowa: "ewogICJ0aW1lc3RhbXAiIDogMTYxNTg4MjkyMTE3NSwKICAicHJvZmlsZUlkIiA6ICJjOTAzOGQzZjRiMTg0M2JiYjUwNTU5ZGE3MWFjMTk2MiIsCiAgInByb2ZpbGVOYW1lIiA6ICJUQk5SY29vbGNhdCIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9lYjMxMWI5NDdlOTU0MGE3YmNhZWM3MjVjOTFiYjIzYTQ3NGViZGYwMDQ2NDBkMTVkMjBiMDI0OGYwODg1ZDNhIgogICAgfQogIH0KfQ=="
+      19:
+        cena: 2000000.0
+        nazwa: "Głowa Meduzy"
+        od: "#5397FD"
+        do: "#7FDBFF"
+        glowa: "ewogICJ0aW1lc3RhbXAiIDogMTc2Njg2MDg4NTAwOCwKICAicHJvZmlsZUlkIiA6ICIxNzRjZmRiNGEzY2I0M2I1YmZjZGU0MjRjM2JiMmM2ZSIsCiAgInByb2ZpbGVOYW1lIiA6ICJtYXJhZWwxOCIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9mZjUzNzhkNWZjNTZjNWIzMWE3OWMyZjk5MTRlNzIyZDI2MzIzODZlM2Q3MmExNGYyNzZlMDc3ZTZlM2EwY2YyIiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0="
+      20:
+        cena: 4200000.0
+        nazwa: "Głowa Hydry"
+        od: "#22D600"
+        do: "#0FF04B"
+        glowa: "ewogICJ0aW1lc3RhbXAiIDogMTYyMzQ3MzgxMTM2OSwKICAicHJvZmlsZUlkIiA6ICJkODAwZDI4MDlmNTE0ZjkxODk4YTU4MWYzODE0Yzc5OSIsCiAgInByb2ZpbGVOYW1lIiA6ICJ0aGVCTFJ4eCIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9iNmE3NzY4OWE3M2YzOWNkOWM1ZjU2YzhlMDAyZWQ3Yzc2ZWE0YTkwNWM1NmE3NjdhZGZkODNjYjJlYTFmMmM0IgogICAgfQogIH0KfQ=="
+      21:
+        cena: 8400000.0
+        nazwa: "Głowa Gryfa"
+        od: "#D2DCDE"
+        do: "#928960"
+        glowa: "ewogICJ0aW1lc3RhbXAiIDogMTc4Mjc3MzMyNTc2NiwKICAicHJvZmlsZUlkIiA6ICI2NDg4Y2VjMjc4OGQ0MTI2OTk5NWMyMmY4OTdmMzA4OSIsCiAgInByb2ZpbGVOYW1lIiA6ICJBc3BlbjA1NSIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS8zOTA1OGVkNjMwYzY0YzYxMjI5Njg5ZjMzZTliNGM4MjFhZTA3N2MyOGJhNWY3YjYyMjU4MDhjZDliMzIwMDk2IgogICAgfQogIH0KfQ=="
   napiersnik:
     nazwa: "Napierśnik"
     slot: 21
@@ -63,35 +99,41 @@ kategorie:
       od: "#ffffff"
       do: "#aaaaaa"
     enchanty:
-      unbreaking: 22
-      protection: 22
+      unbreaking: 20
+      protection: 20
     poziomy:
-      11:
+      10:
         cena: 1000.0
+        nazwa: "Napierśnik Achillesa"
+        od: "#9A7F36"
+        do: "#D9D3BD"
+        dye: "#BF8A5F"
+      11:
+        cena: 2500.0
         nazwa: "Napierśnik Aresa"
         od: "#CCCCFF"
         do: "#E0DFE0"
         dye: "#EAAD37"
       12:
-        cena: 2600.0
+        cena: 5600.0
         nazwa: "Napierśnik Kratosa"
         od: "#CD5C5C"
         do: "#E1CBC1"
         dye: "#CA535A"
       13:
-        cena: 6900.0
+        cena: 11300.0
         nazwa: "Napierśnik Posejdona"
         od: "#00FFFF"
         do: "#C0E9DF"
         dye: "#28A7BB"
       14:
-        cena: 18000.0
+        cena: 20000.0
         nazwa: "Napierśnik Hadesa"
         od: "#C71585"
         do: "#E0BBC7"
         dye: "#FA9625"
       15:
-        cena: 48000.0
+        cena: 50000.0
         nazwa: "Napierśnik Zeusa"
         od: "#F0F02B"
         do: "#FAFA5A"
@@ -102,6 +144,36 @@ kategorie:
         od: "#6F5CD1"
         do: "#9E9AB5"
         dye: "#757BB8"
+      17:
+        cena: 312500.0
+        nazwa: "Napierśnik Satyra"
+        od: "#EDDF8A"
+        do: "#C3F28E"
+        dye: "#8BB64F"
+      18:
+        cena: 775000.0
+        nazwa: "Napierśnik Feniksa"
+        od: "#D73104"
+        do: "#F66C09"
+        dye: "#E06420"
+      19:
+        cena: 2000000.0
+        nazwa: "Napierśnik Meduzy"
+        od: "#5397FD"
+        do: "#7FDBFF"
+        dye: "#3C44AA"
+      20:
+        cena: 4200000.0
+        nazwa: "Napierśnik Hydry"
+        od: "#22D600"
+        do: "#0FF04B"
+        dye: "#80C71F"
+      21:
+        cena: 8400000.0
+        nazwa: "Napierśnik Gryfa"
+        od: "#D2DCDE"
+        do: "#928960"
+        dye: "#E6F8E3"
   spodnie:
     nazwa: "Spodnie"
     slot: 22
@@ -113,35 +185,41 @@ kategorie:
       od: "#ffffff"
       do: "#aaaaaa"
     enchanty:
-      unbreaking: 22
-      protection: 22
+      unbreaking: 20
+      protection: 20
     poziomy:
-      11:
+      10:
         cena: 1000.0
+        nazwa: "Spodnie Achillesa"
+        od: "#9A7F36"
+        do: "#D9D3BD"
+        dye: "#BF8A5F"
+      11:
+        cena: 2500.0
         nazwa: "Spodnie Aresa"
         od: "#CCCCFF"
         do: "#E0DFE0"
         dye: "#EAAD37"
       12:
-        cena: 2600.0
+        cena: 5600.0
         nazwa: "Spodnie Kratosa"
         od: "#CD5C5C"
         do: "#E1CBC1"
         dye: "#CA535A"
       13:
-        cena: 6900.0
+        cena: 11300.0
         nazwa: "Spodnie Posejdona"
         od: "#00FFFF"
         do: "#C0E9DF"
         dye: "#28A7BB"
       14:
-        cena: 18000.0
+        cena: 20000.0
         nazwa: "Spodnie Hadesa"
         od: "#C71585"
         do: "#E0BBC7"
         dye: "#FA9625"
       15:
-        cena: 48000.0
+        cena: 50000.0
         nazwa: "Spodnie Zeusa"
         od: "#F0F02B"
         do: "#FAFA5A"
@@ -152,6 +230,36 @@ kategorie:
         od: "#6F5CD1"
         do: "#9E9AB5"
         dye: "#757BB8"
+      17:
+        cena: 312500.0
+        nazwa: "Spodnie Satyra"
+        od: "#EDDF8A"
+        do: "#C3F28E"
+        dye: "#8BB64F"
+      18:
+        cena: 775000.0
+        nazwa: "Spodnie Feniksa"
+        od: "#D73104"
+        do: "#F66C09"
+        dye: "#E06420"
+      19:
+        cena: 2000000.0
+        nazwa: "Spodnie Meduzy"
+        od: "#5397FD"
+        do: "#7FDBFF"
+        dye: "#3C44AA"
+      20:
+        cena: 4200000.0
+        nazwa: "Spodnie Hydry"
+        od: "#22D600"
+        do: "#0FF04B"
+        dye: "#80C71F"
+      21:
+        cena: 8400000.0
+        nazwa: "Spodnie Gryfa"
+        od: "#D2DCDE"
+        do: "#928960"
+        dye: "#E6F8E3"
   buty:
     nazwa: "Buty"
     slot: 23
@@ -163,35 +271,41 @@ kategorie:
       od: "#ffffff"
       do: "#aaaaaa"
     enchanty:
-      unbreaking: 22
-      protection: 22
+      unbreaking: 20
+      protection: 20
     poziomy:
-      11:
+      10:
         cena: 1000.0
+        nazwa: "Buty Achillesa"
+        od: "#9A7F36"
+        do: "#D9D3BD"
+        dye: "#BF8A5F"
+      11:
+        cena: 2500.0
         nazwa: "Buty Aresa"
         od: "#CCCCFF"
         do: "#E0DFE0"
         dye: "#EAAD37"
       12:
-        cena: 2600.0
+        cena: 5600.0
         nazwa: "Buty Kratosa"
         od: "#CD5C5C"
         do: "#E1CBC1"
         dye: "#CA535A"
       13:
-        cena: 6900.0
+        cena: 11300.0
         nazwa: "Buty Posejdona"
         od: "#00FFFF"
         do: "#C0E9DF"
         dye: "#28A7BB"
       14:
-        cena: 18000.0
+        cena: 20000.0
         nazwa: "Buty Hadesa"
         od: "#C71585"
         do: "#E0BBC7"
         dye: "#FA9625"
       15:
-        cena: 48000.0
+        cena: 50000.0
         nazwa: "Buty Zeusa"
         od: "#F0F02B"
         do: "#FAFA5A"
@@ -202,6 +316,36 @@ kategorie:
         od: "#6F5CD1"
         do: "#9E9AB5"
         dye: "#757BB8"
+      17:
+        cena: 312500.0
+        nazwa: "Buty Satyra"
+        od: "#EDDF8A"
+        do: "#C3F28E"
+        dye: "#8BB64F"
+      18:
+        cena: 775000.0
+        nazwa: "Buty Feniksa"
+        od: "#D73104"
+        do: "#F66C09"
+        dye: "#E06420"
+      19:
+        cena: 2000000.0
+        nazwa: "Buty Meduzy"
+        od: "#5397FD"
+        do: "#7FDBFF"
+        dye: "#3C44AA"
+      20:
+        cena: 4200000.0
+        nazwa: "Buty Hydry"
+        od: "#22D600"
+        do: "#0FF04B"
+        dye: "#80C71F"
+      21:
+        cena: 8400000.0
+        nazwa: "Buty Gryfa"
+        od: "#D2DCDE"
+        do: "#928960"
+        dye: "#E6F8E3"
   elytra:
     nazwa: "Elytra"
     slot: 24
@@ -213,39 +357,69 @@ kategorie:
       od: "#ffffff"
       do: "#aaaaaa"
     enchanty:
-      unbreaking: 22
-      protection: 22
+      unbreaking: 20
+      protection: 20
     poziomy:
+      10:
+        cena: 1300.0
+        nazwa: "Elytra Achillesa"
+        od: "#9A7F36"
+        do: "#D9D3BD"
       11:
-        cena: 1000.0
+        cena: 3250.0
         nazwa: "Elytra Aresa"
         od: "#CCCCFF"
         do: "#E0DFE0"
       12:
-        cena: 2600.0
+        cena: 7280.0
         nazwa: "Elytra Kratosa"
         od: "#CD5C5C"
         do: "#E1CBC1"
       13:
-        cena: 6900.0
+        cena: 14690.0
         nazwa: "Elytra Posejdona"
         od: "#00FFFF"
         do: "#C0E9DF"
       14:
-        cena: 18000.0
+        cena: 26000.0
         nazwa: "Elytra Hadesa"
         od: "#C71585"
         do: "#E0BBC7"
       15:
-        cena: 48000.0
+        cena: 65000.0
         nazwa: "Elytra Zeusa"
         od: "#F0F02B"
         do: "#FAFA5A"
       16:
-        cena: 125000.0
+        cena: 162500.0
         nazwa: "Elytra Artemidy"
         od: "#6F5CD1"
         do: "#9E9AB5"
+      17:
+        cena: 406250.0
+        nazwa: "Elytra Satyra"
+        od: "#EDDF8A"
+        do: "#C3F28E"
+      18:
+        cena: 1007500.0
+        nazwa: "Elytra Feniksa"
+        od: "#D73104"
+        do: "#F66C09"
+      19:
+        cena: 2600000.0
+        nazwa: "Elytra Meduzy"
+        od: "#5397FD"
+        do: "#7FDBFF"
+      20:
+        cena: 5460000.0
+        nazwa: "Elytra Hydry"
+        od: "#22D600"
+        do: "#0FF04B"
+      21:
+        cena: 10920000.0
+        nazwa: "Elytra Gryfa"
+        od: "#D2DCDE"
+        do: "#928960"
   miecz:
     nazwa: "Miecz"
     slot: 30
@@ -257,45 +431,81 @@ kategorie:
       od: "#ffffff"
       do: "#aaaaaa"
     enchanty:
-      sharpness: 23
-      unbreaking: 22
+      sharpness: 21
+      unbreaking: 20
     poziomy:
+      10:
+        cena: 4100.0
+        nazwa: "Miecz Achillesa"
+        od: "#9A7F36"
+        do: "#D9D3BD"
+        itemmodel: "ulepszenia:miecz_achilles"
       11:
-        cena: 10000.0
+        cena: 8870.0
         nazwa: "Miecz Aresa"
         od: "#CCCCFF"
         do: "#E0DFE0"
         itemmodel: "ulepszenia:miecz_ares"
       12:
-        cena: 22000.0
+        cena: 19200.0
         nazwa: "Miecz Kratosa"
         od: "#CD5C5C"
         do: "#E1CBC1"
         itemmodel: "ulepszenia:miecz_kratos"
       13:
-        cena: 48000.0
+        cena: 41600.0
         nazwa: "Miecz Posejdona"
         od: "#00FFFF"
         do: "#C0E9DF"
         itemmodel: "ulepszenia:miecz_posejdon"
       14:
-        cena: 105000.0
+        cena: 89900.0
         nazwa: "Miecz Hadesa"
         od: "#C71585"
         do: "#E0BBC7"
         itemmodel: "ulepszenia:miecz_hades"
       15:
-        cena: 229000.0
+        cena: 195000.0
         nazwa: "Miecz Zeusa"
         od: "#F0F02B"
         do: "#FAFA5A"
         itemmodel: "ulepszenia:miecz_zeus"
       16:
-        cena: 500000.0
+        cena: 421000.0
         nazwa: "Miecz Artemidy"
         od: "#6F5CD1"
         do: "#9E9AB5"
         itemmodel: "ulepszenia:miecz_artemida"
+      17:
+        cena: 912000.0
+        nazwa: "Miecz Satyra"
+        od: "#EDDF8A"
+        do: "#C3F28E"
+        itemmodel: "ulepszenia:miecz_satyr"
+      18:
+        cena: 1970000.0
+        nazwa: "Miecz Feniksa"
+        od: "#D73104"
+        do: "#F66C09"
+        itemmodel: "ulepszenia:miecz_feniks"
+      19:
+        cena: 4270000.0
+        nazwa: "Miecz Meduzy"
+        od: "#5397FD"
+        do: "#7FDBFF"
+        itemmodel: "ulepszenia:miecz_meduza"
+      20:
+        cena: 9240000.0
+        nazwa: "Miecz Hydry"
+        od: "#22D600"
+        do: "#0FF04B"
+        itemmodel: "ulepszenia:miecz_hydra"
+      21:
+        cena: 20000000.0
+        nazwa: "Miecz Gryfa"
+        od: "#D2DCDE"
+        do: "#928960"
+        itemmodel: "ulepszenia:miecz_gryf"
   lopata:
     nazwa: "Łopata"
     slot: 31
@@ -307,39 +517,69 @@ kategorie:
       od: "#ffffff"
       do: "#aaaaaa"
     enchanty:
-      unbreaking: 20
-      fortune: 20
+      unbreaking: 18
+      fortune: 18
     poziomy:
+      10:
+        cena: 4100.0
+        nazwa: "Łopata Achillesa"
+        od: "#9A7F36"
+        do: "#D9D3BD"
       11:
-        cena: 10000.0
+        cena: 8870.0
         nazwa: "Łopata Aresa"
         od: "#CCCCFF"
         do: "#E0DFE0"
       12:
-        cena: 22000.0
+        cena: 19200.0
         nazwa: "Łopata Kratosa"
         od: "#CD5C5C"
         do: "#E1CBC1"
       13:
-        cena: 48000.0
+        cena: 41600.0
         nazwa: "Łopata Posejdona"
         od: "#00FFFF"
         do: "#C0E9DF"
       14:
-        cena: 105000.0
+        cena: 89900.0
         nazwa: "Łopata Hadesa"
         od: "#C71585"
         do: "#E0BBC7"
       15:
-        cena: 229000.0
+        cena: 195000.0
         nazwa: "Łopata Zeusa"
         od: "#F0F02B"
         do: "#FAFA5A"
       16:
-        cena: 500000.0
+        cena: 421000.0
         nazwa: "Łopata Artemidy"
         od: "#6F5CD1"
         do: "#9E9AB5"
+      17:
+        cena: 912000.0
+        nazwa: "Łopata Satyra"
+        od: "#EDDF8A"
+        do: "#C3F28E"
+      18:
+        cena: 1970000.0
+        nazwa: "Łopata Feniksa"
+        od: "#D73104"
+        do: "#F66C09"
+      19:
+        cena: 4270000.0
+        nazwa: "Łopata Meduzy"
+        od: "#5397FD"
+        do: "#7FDBFF"
+      20:
+        cena: 9240000.0
+        nazwa: "Łopata Hydry"
+        od: "#22D600"
+        do: "#0FF04B"
+      21:
+        cena: 20000000.0
+        nazwa: "Łopata Gryfa"
+        od: "#D2DCDE"
+        do: "#928960"
   siekiera:
     nazwa: "Siekiera"
     slot: 32
@@ -351,41 +591,67 @@ kategorie:
       od: "#ffffff"
       do: "#aaaaaa"
     enchanty:
-      efficiency: 20
-      unbreaking: 20
-      fortune: 20
+      efficiency: 18
+      unbreaking: 18
+      fortune: 18
     poziomy:
+      10:
+        cena: 4100.0
+        nazwa: "Siekiera Achillesa"
+        od: "#9A7F36"
+        do: "#D9D3BD"
       11:
-        cena: 10000.0
+        cena: 8870.0
         nazwa: "Siekiera Aresa"
         od: "#CCCCFF"
         do: "#E0DFE0"
       12:
-        cena: 22000.0
+        cena: 19200.0
         nazwa: "Siekiera Kratosa"
         od: "#CD5C5C"
         do: "#E1CBC1"
       13:
-        cena: 48000.0
+        cena: 41600.0
         nazwa: "Siekiera Posejdona"
         od: "#00FFFF"
         do: "#C0E9DF"
       14:
-        cena: 105000.0
+        cena: 89900.0
         nazwa: "Siekiera Hadesa"
         od: "#C71585"
         do: "#E0BBC7"
       15:
-        cena: 229000.0
+        cena: 195000.0
         nazwa: "Siekiera Zeusa"
         od: "#F0F02B"
         do: "#FAFA5A"
       16:
-        cena: 500000.0
+        cena: 421000.0
         nazwa: "Siekiera Artemidy"
         od: "#6F5CD1"
         do: "#9E9AB5"
-szanse:
-  50: 0.5
-  75: 0.8
-  100: 1.0
+      17:
+        cena: 912000.0
+        nazwa: "Siekiera Satyra"
+        od: "#EDDF8A"
+        do: "#C3F28E"
+      18:
+        cena: 1970000.0
+        nazwa: "Siekiera Feniksa"
+        od: "#D73104"
+        do: "#F66C09"
+      19:
+        cena: 4270000.0
+        nazwa: "Siekiera Meduzy"
+        od: "#5397FD"
+        do: "#7FDBFF"
+      20:
+        cena: 9240000.0
+        nazwa: "Siekiera Hydry"
+        od: "#22D600"
+        do: "#0FF04B"
+      21:
+        cena: 20000000.0
+        nazwa: "Siekiera Gryfa"
+        od: "#D2DCDE"
+        do: "#928960"

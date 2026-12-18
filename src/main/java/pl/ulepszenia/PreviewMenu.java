@@ -91,17 +91,8 @@ public class PreviewMenu extends Menu {
         lore.add("");
         for (String s : plugin.upgrades().enchantLines(c, lvl, 0)) lore.add(Format.c(s));
         lore.add("");
+        lore.add(Format.c("&7Poziom: &f" + lvl));
         lore.add(Format.c("&7Cena: &a" + Format.money(data.price())));
-        List<CategoryManager.Chance> chances = plugin.categories().chances();
-        if (chances.size() > 1) {
-            StringBuilder sb = new StringBuilder("&7Inne szanse: ");
-            for (CategoryManager.Chance ch : chances) {
-                if (ch.percent() >= 100) continue;
-                sb.append("&e").append(ch.percent()).append("% &8= &a")
-                  .append(Format.money(plugin.categories().price(data.price(), ch))).append("  ");
-            }
-            lore.add(Format.c(sb.toString().trim()));
-        }
         lore.add(Format.c("&7Nazwa itemka: " + plugin.upgrades().displayName(c, lvl)));
         lore.add("");
         if (lvl <= cur) {

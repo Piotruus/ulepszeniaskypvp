@@ -9,17 +9,13 @@ import java.io.IOException;
 import java.util.*;
 import java.util.regex.Pattern;
 
-/** Przechowuje kategorie, poziomy, ceny i opcje szans. Zapis w kategorie.yml. */
+/** Przechowuje kategorie, poziomy i ceny. Zapis w kategorie.yml. */
 public class CategoryManager {
 
-    public record Chance(int percent, double multiplier) {}
-
-    public static final int MAX_CHANCES = 5;
     private static final Pattern ID = Pattern.compile("[a-z0-9_-]{1,24}");
 
     private final UlepszeniaPlugin plugin;
     private final Map<String, Category> categories = new LinkedHashMap<>();
-    private final TreeMap<Integer, Double> chances = new TreeMap<>();
     private File file;
 
     public CategoryManager(UlepszeniaPlugin plugin) {
@@ -34,7 +30,6 @@ public class CategoryManager {
         YamlConfiguration cfg = YamlConfiguration.loadConfiguration(file);
 
         categories.clear();
-        chances.clear();
 
         ConfigurationSection root = cfg.getConfigurationSection("kategorie");
         if (root != null) {
@@ -47,16 +42,6 @@ public class CategoryManager {
                 }
             }
         }
-
-        ConfigurationSection sz = cfg.getConfigurationSection("szanse");
-        if (sz != null) {
-            for (String k : sz.getKeys(false)) {
-                Integer p = Format.parseInt(k);
-                double m = sz.getDouble(k, -1);
-                if (p != null && p >= 1 && p <= 100 && m >= 0 && chances.size() < MAX_CHANCES) chances.put(p, m);
-            }
-        }
-        if (chances.isEmpty()) chances.put(100, 1.0);
     }
 
     private Category parse(String key, ConfigurationSection s) {
@@ -132,9 +117,6 @@ public class CategoryManager {
                 if (lv.head() != null) cfg.set(lb + ".glowa", lv.head());
                 if (lv.itemModel() != null) cfg.set(lb + ".itemmodel", lv.itemModel());
             }
-        }
-        for (Map.Entry<Integer, Double> e : chances.entrySet()) {
-            cfg.set("szanse." + e.getKey(), e.getValue());
         }
         try {
             cfg.save(file);
@@ -256,35 +238,5 @@ public class CategoryManager {
         if (c.enchants().remove(key) == null) return "Kategoria nie ma enchantu " + key + ".";
         save();
         return null;
-    }
-
-    // ------------------------------------------------------------ szanse
-
-    public List<Chance> chances() {
-        List<Chance> out = new ArrayList<>();
-        for (Map.Entry<Integer, Double> e : chances.entrySet()) out.add(new Chance(e.getKey(), e.getValue()));
-        return out;
-    }
-
-    public String setChance(int percent, double multiplier) {
-        if (percent < 1 || percent > 100) return "Szansa: 1-100%.";
-        if (multiplier < 0 || multiplier > 1000) return "Mnożnik ceny: 0-1000.";
-        if (!chances.containsKey(percent) && chances.size() >= MAX_CHANCES) return "Maksymalnie " + MAX_CHANCES + " opcji szans.";
-        chances.put(percent, multiplier);
-        save();
-        return null;
-    }
-
-    public String removeChance(int percent) {
-        if (!chances.containsKey(percent)) return "Nie ma takiej szansy.";
-        if (chances.size() <= 1) return "Musi zostać przynajmniej jedna opcja szansy.";
-        chances.remove(percent);
-        save();
-        return null;
-    }
-
-    /** Cena ulepszenia dla danej opcji szansy (cena bazowa poziomu = 100% szans razy mnoznik). */
-    public double price(double base, Chance ch) {
-        return Math.max(0, Math.round(base * ch.multiplier()));
     }
 }
