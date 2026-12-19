@@ -1,5 +1,5 @@
-# Dane pluginu (poziomy ★10-★21 jak w setach MinestarSety). Edytuj komendami /au lub w GUI (/au edytor).
-# Po ręcznej edycji: /au przeladuj
+# Dane pluginu: poziomy ★11-★21 jak w setach MinestarSety, ★22-★25 = szkic (nazwy do podmiany: /au nazwa).
+# Edytuj komendami /au lub w GUI (/au edytor). Po ręcznej edycji: /au przeladuj
 # Poziom: cena, nazwa, od/do (gradient nazwy), dye (kolor zbroi), itemmodel (model z paczki zasobów), glowa (tekstura base64)
 kategorie:
   helm:
@@ -13,15 +13,9 @@ kategorie:
       od: "#ffffff"
       do: "#aaaaaa"
     enchanty:
-      unbreaking: 20
-      protection: 20
+      protection: 22
+      unbreaking: 22
     poziomy:
-      10:
-        cena: 1000.0
-        nazwa: "Głowa Achillesa"
-        od: "#9A7F36"
-        do: "#D9D3BD"
-        glowa: "ewogICJ0aW1lc3RhbXAiIDogMTYyMzA0OTY0NzYwMCwKICAicHJvZmlsZUlkIiA6ICIwNWQ0NTNiZWE0N2Y0MThiOWI2ZDUzODg0MWQxMDY2MCIsCiAgInByb2ZpbGVOYW1lIiA6ICJFY2hvcnJhIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2Q5OGRmNjY4Y2FhOTdiYWMyZjhkZWU0NjIwNjdiZTBiYmYyNDFjNzQ2MzZjNTEzZDJjYTZkZjk3ZjI5NmY1MmYiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ=="
       11:
         cena: 2500.0
         nazwa: "Głowa Aresa"
@@ -88,6 +82,30 @@ kategorie:
         od: "#D2DCDE"
         do: "#928960"
         glowa: "ewogICJ0aW1lc3RhbXAiIDogMTc4Mjc3MzMyNTc2NiwKICAicHJvZmlsZUlkIiA6ICI2NDg4Y2VjMjc4OGQ0MTI2OTk5NWMyMmY4OTdmMzA4OSIsCiAgInByb2ZpbGVOYW1lIiA6ICJBc3BlbjA1NSIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS8zOTA1OGVkNjMwYzY0YzYxMjI5Njg5ZjMzZTliNGM4MjFhZTA3N2MyOGJhNWY3YjYyMjU4MDhjZDliMzIwMDk2IgogICAgfQogIH0KfQ=="
+      22:
+        cena: 16800000.0
+        nazwa: "Głowa Minotaura"
+        od: "#B5532A"
+        do: "#F2B084"
+        glowa: "ewogICJ0aW1lc3RhbXAiIDogMTc4Mjc3MzMyNTc2NiwKICAicHJvZmlsZUlkIiA6ICI2NDg4Y2VjMjc4OGQ0MTI2OTk5NWMyMmY4OTdmMzA4OSIsCiAgInByb2ZpbGVOYW1lIiA6ICJBc3BlbjA1NSIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS8zOTA1OGVkNjMwYzY0YzYxMjI5Njg5ZjMzZTliNGM4MjFhZTA3N2MyOGJhNWY3YjYyMjU4MDhjZDliMzIwMDk2IgogICAgfQogIH0KfQ=="
+      23:
+        cena: 33600000.0
+        nazwa: "Głowa Cerbera"
+        od: "#FF4A1A"
+        do: "#FFD24A"
+        glowa: "ewogICJ0aW1lc3RhbXAiIDogMTc4Mjc3MzMyNTc2NiwKICAicHJvZmlsZUlkIiA6ICI2NDg4Y2VjMjc4OGQ0MTI2OTk5NWMyMmY4OTdmMzA4OSIsCiAgInByb2ZpbGVOYW1lIiA6ICJBc3BlbjA1NSIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS8zOTA1OGVkNjMwYzY0YzYxMjI5Njg5ZjMzZTliNGM4MjFhZTA3N2MyOGJhNWY3YjYyMjU4MDhjZDliMzIwMDk2IgogICAgfQogIH0KfQ=="
+      24:
+        cena: 67200000.0
+        nazwa: "Głowa Pegaza"
+        od: "#7FB2E8"
+        do: "#FFFFFF"
+        glowa: "ewogICJ0aW1lc3RhbXAiIDogMTc4Mjc3MzMyNTc2NiwKICAicHJvZmlsZUlkIiA6ICI2NDg4Y2VjMjc4OGQ0MTI2OTk5NWMyMmY4OTdmMzA4OSIsCiAgInByb2ZpbGVOYW1lIiA6ICJBc3BlbjA1NSIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS8zOTA1OGVkNjMwYzY0YzYxMjI5Njg5ZjMzZTliNGM4MjFhZTA3N2MyOGJhNWY3YjYyMjU4MDhjZDliMzIwMDk2IgogICAgfQogIH0KfQ=="
+      25:
+        cena: 134400000.0
+        nazwa: "Głowa Tytana"
+        od: "#B8860B"
+        do: "#FFE9A0"
+        glowa: "ewogICJ0aW1lc3RhbXAiIDogMTc4Mjc3MzMyNTc2NiwKICAicHJvZmlsZUlkIiA6ICI2NDg4Y2VjMjc4OGQ0MTI2OTk5NWMyMmY4OTdmMzA4OSIsCiAgInByb2ZpbGVOYW1lIiA6ICJBc3BlbjA1NSIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS8zOTA1OGVkNjMwYzY0YzYxMjI5Njg5ZjMzZTliNGM4MjFhZTA3N2MyOGJhNWY3YjYyMjU4MDhjZDliMzIwMDk2IgogICAgfQogIH0KfQ=="
   napiersnik:
     nazwa: "Napierśnik"
     slot: 21
@@ -99,15 +117,9 @@ kategorie:
       od: "#ffffff"
       do: "#aaaaaa"
     enchanty:
-      unbreaking: 20
-      protection: 20
+      protection: 22
+      unbreaking: 22
     poziomy:
-      10:
-        cena: 1000.0
-        nazwa: "Napierśnik Achillesa"
-        od: "#9A7F36"
-        do: "#D9D3BD"
-        dye: "#BF8A5F"
       11:
         cena: 2500.0
         nazwa: "Napierśnik Aresa"
@@ -174,6 +186,30 @@ kategorie:
         od: "#D2DCDE"
         do: "#928960"
         dye: "#E6F8E3"
+      22:
+        cena: 16800000.0
+        nazwa: "Napierśnik Minotaura"
+        od: "#B5532A"
+        do: "#F2B084"
+        dye: "#8A4B2A"
+      23:
+        cena: 33600000.0
+        nazwa: "Napierśnik Cerbera"
+        od: "#FF4A1A"
+        do: "#FFD24A"
+        dye: "#3A3A42"
+      24:
+        cena: 67200000.0
+        nazwa: "Napierśnik Pegaza"
+        od: "#7FB2E8"
+        do: "#FFFFFF"
+        dye: "#DDE8F5"
+      25:
+        cena: 134400000.0
+        nazwa: "Napierśnik Tytana"
+        od: "#B8860B"
+        do: "#FFE9A0"
+        dye: "#C9A227"
   spodnie:
     nazwa: "Spodnie"
     slot: 22
@@ -185,15 +221,9 @@ kategorie:
       od: "#ffffff"
       do: "#aaaaaa"
     enchanty:
-      unbreaking: 20
-      protection: 20
+      protection: 22
+      unbreaking: 22
     poziomy:
-      10:
-        cena: 1000.0
-        nazwa: "Spodnie Achillesa"
-        od: "#9A7F36"
-        do: "#D9D3BD"
-        dye: "#BF8A5F"
       11:
         cena: 2500.0
         nazwa: "Spodnie Aresa"
@@ -260,6 +290,30 @@ kategorie:
         od: "#D2DCDE"
         do: "#928960"
         dye: "#E6F8E3"
+      22:
+        cena: 16800000.0
+        nazwa: "Spodnie Minotaura"
+        od: "#B5532A"
+        do: "#F2B084"
+        dye: "#8A4B2A"
+      23:
+        cena: 33600000.0
+        nazwa: "Spodnie Cerbera"
+        od: "#FF4A1A"
+        do: "#FFD24A"
+        dye: "#3A3A42"
+      24:
+        cena: 67200000.0
+        nazwa: "Spodnie Pegaza"
+        od: "#7FB2E8"
+        do: "#FFFFFF"
+        dye: "#DDE8F5"
+      25:
+        cena: 134400000.0
+        nazwa: "Spodnie Tytana"
+        od: "#B8860B"
+        do: "#FFE9A0"
+        dye: "#C9A227"
   buty:
     nazwa: "Buty"
     slot: 23
@@ -271,15 +325,9 @@ kategorie:
       od: "#ffffff"
       do: "#aaaaaa"
     enchanty:
-      unbreaking: 20
-      protection: 20
+      protection: 22
+      unbreaking: 22
     poziomy:
-      10:
-        cena: 1000.0
-        nazwa: "Buty Achillesa"
-        od: "#9A7F36"
-        do: "#D9D3BD"
-        dye: "#BF8A5F"
       11:
         cena: 2500.0
         nazwa: "Buty Aresa"
@@ -346,6 +394,30 @@ kategorie:
         od: "#D2DCDE"
         do: "#928960"
         dye: "#E6F8E3"
+      22:
+        cena: 16800000.0
+        nazwa: "Buty Minotaura"
+        od: "#B5532A"
+        do: "#F2B084"
+        dye: "#8A4B2A"
+      23:
+        cena: 33600000.0
+        nazwa: "Buty Cerbera"
+        od: "#FF4A1A"
+        do: "#FFD24A"
+        dye: "#3A3A42"
+      24:
+        cena: 67200000.0
+        nazwa: "Buty Pegaza"
+        od: "#7FB2E8"
+        do: "#FFFFFF"
+        dye: "#DDE8F5"
+      25:
+        cena: 134400000.0
+        nazwa: "Buty Tytana"
+        od: "#B8860B"
+        do: "#FFE9A0"
+        dye: "#C9A227"
   elytra:
     nazwa: "Elytra"
     slot: 24
@@ -357,14 +429,9 @@ kategorie:
       od: "#ffffff"
       do: "#aaaaaa"
     enchanty:
-      unbreaking: 20
-      protection: 20
+      protection: 22
+      unbreaking: 22
     poziomy:
-      10:
-        cena: 1300.0
-        nazwa: "Elytra Achillesa"
-        od: "#9A7F36"
-        do: "#D9D3BD"
       11:
         cena: 3250.0
         nazwa: "Elytra Aresa"
@@ -420,6 +487,26 @@ kategorie:
         nazwa: "Elytra Gryfa"
         od: "#D2DCDE"
         do: "#928960"
+      22:
+        cena: 21840000.0
+        nazwa: "Elytra Minotaura"
+        od: "#B5532A"
+        do: "#F2B084"
+      23:
+        cena: 43680000.0
+        nazwa: "Elytra Cerbera"
+        od: "#FF4A1A"
+        do: "#FFD24A"
+      24:
+        cena: 87360000.0
+        nazwa: "Elytra Pegaza"
+        od: "#7FB2E8"
+        do: "#FFFFFF"
+      25:
+        cena: 174720000.0
+        nazwa: "Elytra Tytana"
+        od: "#B8860B"
+        do: "#FFE9A0"
   miecz:
     nazwa: "Miecz"
     slot: 30
@@ -431,15 +518,9 @@ kategorie:
       od: "#ffffff"
       do: "#aaaaaa"
     enchanty:
-      sharpness: 21
-      unbreaking: 20
+      sharpness: 23
+      unbreaking: 22
     poziomy:
-      10:
-        cena: 4100.0
-        nazwa: "Miecz Achillesa"
-        od: "#9A7F36"
-        do: "#D9D3BD"
-        itemmodel: "ulepszenia:miecz_achilles"
       11:
         cena: 8870.0
         nazwa: "Miecz Aresa"
@@ -506,6 +587,30 @@ kategorie:
         od: "#D2DCDE"
         do: "#928960"
         itemmodel: "ulepszenia:miecz_gryf"
+      22:
+        cena: 43300000.0
+        nazwa: "Miecz Minotaura"
+        od: "#B5532A"
+        do: "#F2B084"
+        itemmodel: "ulepszenia:miecz_minotaur"
+      23:
+        cena: 93700000.0
+        nazwa: "Miecz Cerbera"
+        od: "#FF4A1A"
+        do: "#FFD24A"
+        itemmodel: "ulepszenia:miecz_cerber"
+      24:
+        cena: 203000000.0
+        nazwa: "Miecz Pegaza"
+        od: "#7FB2E8"
+        do: "#FFFFFF"
+        itemmodel: "ulepszenia:miecz_pegaz"
+      25:
+        cena: 439000000.0
+        nazwa: "Miecz Tytana"
+        od: "#B8860B"
+        do: "#FFE9A0"
+        itemmodel: "ulepszenia:miecz_tytan"
   lopata:
     nazwa: "Łopata"
     slot: 31
@@ -517,14 +622,9 @@ kategorie:
       od: "#ffffff"
       do: "#aaaaaa"
     enchanty:
-      unbreaking: 18
-      fortune: 18
+      unbreaking: 20
+      fortune: 20
     poziomy:
-      10:
-        cena: 4100.0
-        nazwa: "Łopata Achillesa"
-        od: "#9A7F36"
-        do: "#D9D3BD"
       11:
         cena: 8870.0
         nazwa: "Łopata Aresa"
@@ -580,6 +680,26 @@ kategorie:
         nazwa: "Łopata Gryfa"
         od: "#D2DCDE"
         do: "#928960"
+      22:
+        cena: 43300000.0
+        nazwa: "Łopata Minotaura"
+        od: "#B5532A"
+        do: "#F2B084"
+      23:
+        cena: 93700000.0
+        nazwa: "Łopata Cerbera"
+        od: "#FF4A1A"
+        do: "#FFD24A"
+      24:
+        cena: 203000000.0
+        nazwa: "Łopata Pegaza"
+        od: "#7FB2E8"
+        do: "#FFFFFF"
+      25:
+        cena: 439000000.0
+        nazwa: "Łopata Tytana"
+        od: "#B8860B"
+        do: "#FFE9A0"
   siekiera:
     nazwa: "Siekiera"
     slot: 32
@@ -591,15 +711,10 @@ kategorie:
       od: "#ffffff"
       do: "#aaaaaa"
     enchanty:
-      efficiency: 18
-      unbreaking: 18
-      fortune: 18
+      efficiency: 20
+      unbreaking: 20
+      fortune: 20
     poziomy:
-      10:
-        cena: 4100.0
-        nazwa: "Siekiera Achillesa"
-        od: "#9A7F36"
-        do: "#D9D3BD"
       11:
         cena: 8870.0
         nazwa: "Siekiera Aresa"
@@ -655,3 +770,23 @@ kategorie:
         nazwa: "Siekiera Gryfa"
         od: "#D2DCDE"
         do: "#928960"
+      22:
+        cena: 43300000.0
+        nazwa: "Siekiera Minotaura"
+        od: "#B5532A"
+        do: "#F2B084"
+      23:
+        cena: 93700000.0
+        nazwa: "Siekiera Cerbera"
+        od: "#FF4A1A"
+        do: "#FFD24A"
+      24:
+        cena: 203000000.0
+        nazwa: "Siekiera Pegaza"
+        od: "#7FB2E8"
+        do: "#FFFFFF"
+      25:
+        cena: 439000000.0
+        nazwa: "Siekiera Tytana"
+        od: "#B8860B"
+        do: "#FFE9A0"
