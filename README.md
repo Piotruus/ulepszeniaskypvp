@@ -1,10 +1,10 @@
-# Ulepszenia 2.6.0
+# Ulepszenia 2.6.1
 
 Plugin Paper 1.21.4 (Java 21): ulepszanie sprzętu z kategoriami (poziomy ★11–★25), edytorem w GUI,
 placeholderami PlaceholderAPI i opcjonalną grafiką menu z paczki zasobów. Wymaga Vault + pluginu ekonomii.
 
 ```
-mvn clean package   ->  target/Ulepszenia-2.6.0.jar
+mvn clean package   ->  target/Ulepszenia-2.6.1.jar
 ```
 
 ## Instalacja
